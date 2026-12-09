@@ -1,0 +1,7 @@
+{
+  "threshold": 0.57,
+  "source": "training out-of-fold business cost",
+  "false_negative_cost": 120,
+  "false_positive_cost": 15,
+  "xgboost_compared": true
+}
