@@ -113,7 +113,7 @@ The top two CV results are a near-tie using one top-model fold standard deviatio
 
 Preparation time and rider load are retained as order-time operational estimates.
 
-## XGBoost native exact TreeSHAP
+## SHAP TreeExplainer
 
 Global importance across held-out orders, in log-odds units.
 
