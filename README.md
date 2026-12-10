@@ -27,6 +27,16 @@ $env:PYTHONPATH='.'
 
 The generator uses seed 2026 and the training and evaluation scripts use seed 42. Shared cleaning and training features live in `src/`. Part B reads the unimputed splits so that cross-validation folds fit their own imputation. The neural challenger consumes the fitted cancellation pipeline and threshold from Stage 2.
 
+## Reproduce Part C
+
+With the existing Part A splits and data files in place, run from the repository root in PowerShell:
+
+```powershell
+.venv\Scripts\python.exe scripts\partC_customer_intelligence.py
+```
+
+This writes `reports/partC_customer_intelligence.md` and prints the selected cluster count, anomaly F1, recommendation RMSEs, and assertion result.
+
 The standard ETA and cancellation commands require XGBoost. For an offline development run, append `--allow-missing-xgboost` to both commands. This generates partial reports and provisional model artifacts. Rerun the three standard Part B commands after installing the dependencies to regenerate the full results. The cancellation explanation uses SHAP TreeExplainer when available, with XGBoost's native exact TreeSHAP as the import fallback.
 
 ## Data dictionary
