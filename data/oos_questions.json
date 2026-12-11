@@ -1,0 +1,10 @@
+[
+  {"kind": "near", "question": "Can I schedule a grocery delivery for next Thursday morning?"},
+  {"kind": "near", "question": "Which restaurants in my area accept reusable containers?"},
+  {"kind": "near", "question": "How much commission does the platform charge a new restaurant?"},
+  {"kind": "near", "question": "Can a delivery rider take my parcel to another city?"},
+  {"kind": "far", "question": "How many moons orbit Neptune?"},
+  {"kind": "far", "question": "Explain the proof of the Pythagorean theorem."},
+  {"kind": "far", "question": "Who composed the opera The Magic Flute?"},
+  {"kind": "far", "question": "How do tectonic plates produce mountain ranges?"}
+]

@@ -10,3 +10,10 @@ sklearn-compat==0.1.6
 xgboost-cpu==3.0.5
 shap==0.49.1
 torch==2.15.0+cpu
+chromadb==1.5.9
+sentence-transformers==6.3.0
+transformers==5.27.0
+huggingface-hub==2.7.0
+tokenizers==0.23.3
+rank-bm25==0.2.2
+langchain-text-splitters==1.2.0

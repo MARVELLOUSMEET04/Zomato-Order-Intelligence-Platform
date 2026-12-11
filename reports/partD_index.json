@@ -1,0 +1,31 @@
+{
+  "collection": "partd_policies",
+  "count": 18,
+  "space": "cosine",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dimension": 384,
+  "max_unit_norm_error": 1.1920928955078125e-07,
+  "max_text_length": 130,
+  "max_indexed_length": 142,
+  "chunk_size": 300,
+  "text_chunks": 18,
+  "indexed_chunks": 18,
+  "filtered_query": "When is a cancelled order refunded?",
+  "filtered_results": [
+    {
+      "doc_id": "ZPOL-RF-02",
+      "similarity": 0.6395681500434875,
+      "category": "RF"
+    },
+    {
+      "doc_id": "ZPOL-RF-03",
+      "similarity": 0.5707758665084839,
+      "category": "RF"
+    },
+    {
+      "doc_id": "ZPOL-RF-01",
+      "similarity": 0.5468119382858276,
+      "category": "RF"
+    }
+  ]
+}

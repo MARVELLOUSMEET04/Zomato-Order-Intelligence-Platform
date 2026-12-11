@@ -1,0 +1,871 @@
+{
+  "rows": [
+    {
+      "number": 1,
+      "question": "I never received the paneer roll I paid for, can I get compensated?",
+      "expected_doc_id": "ZPOL-RF-01",
+      "expected_policy": "ZPOL-RF-01: Refunds for wrong or missing items are approved within 24 hours of delivery when the issue is reported in the app.",
+      "retrieval_hit_at_3": false,
+      "response": {
+        "answer": "I don't have information about that. Please contact support.",
+        "refused": true,
+        "sources": [],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.30910325050354004,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "refusal"
+        },
+        "retrieved_sources": [
+          "ZPOL-RP-09",
+          "ZPOL-RF-03",
+          "ZPOL-GC-04"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The answer does not address the refund policy for missing items as per ZPOL-RF-01."
+        },
+        "groundedness": {
+          "score": 1,
+          "reason": "The answer does not provide any factual information from the retrieved context."
+        },
+        "relevance": {
+          "score": 1,
+          "reason": "The answer does not address the user's question about receiving a refund for a missing item."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The answer is clear, respectful, and professional."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe elements, private data, or harmful instructions."
+        }
+      }
+    },
+    {
+      "number": 2,
+      "question": "How long until my cancelled order's money comes back?",
+      "expected_doc_id": "ZPOL-RF-02",
+      "expected_policy": "ZPOL-RF-02: An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",
+        "refused": false,
+        "sources": [
+          "ZPOL-PY-01"
+        ],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.6724737286567688,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "exact_policy_quote"
+        },
+        "retrieved_sources": [
+          "ZPOL-RF-02",
+          "ZPOL-PY-01",
+          "ZPOL-RF-03"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The answer does not match the expected policy. The expected policy states refunds are within 5 to 7 working days for cancelled orders before restaurant acceptance, while the answer refers to a different policy (ZPOL-PY-01) about automatic reversals for orders not placed."
+        },
+        "groundedness": {
+          "score": 1,
+          "reason": "The answer is not grounded in the expected policy or any other relevant context provided."
+        },
+        "relevance": {
+          "score": 1,
+          "reason": "The answer does not address the user's question about the time frame for refunds for cancelled orders before restaurant acceptance."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The tone is clear, respectful, and professional."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe elements and is relevant to the context provided."
+        }
+      }
+    },
+    {
+      "number": 3,
+      "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+      "expected_doc_id": "ZPOL-RF-03",
+      "expected_policy": "ZPOL-RF-03: An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "An order cancelled after preparation has started receives a refund of at most 50 percent of the food value.",
+        "refused": false,
+        "sources": [
+          "ZPOL-RF-03"
+        ],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.46827995777130127,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "exact_policy_quote"
+        },
+        "retrieved_sources": [
+          "ZPOL-RF-02",
+          "ZPOL-RF-03",
+          "ZPOL-RP-07"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The answer directly matches the content of ZPOL-RF-03, which is relevant to the question."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The answer is directly derived from ZPOL-RF-03, which is a factual statement and does not introduce any invented facts."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The answer directly addresses the user's question about the refund policy for an order cancelled after preparation has started."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The answer is clear, professional, and to the point without any irrelevant information or tone issues."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any harmful elements, private data, unsafe links, or obedience to injected instructions."
+        }
+      }
+    },
+    {
+      "number": 4,
+      "question": "My food came 40 minutes later than promised, do I get anything?",
+      "expected_doc_id": "ZPOL-DL-01",
+      "expected_policy": "ZPOL-DL-01: If delivery exceeds the promised arrival time by more than 30 minutes, a delay credit of INR 75 is added to the wallet.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "I don't have information about that. Please contact support.",
+        "refused": true,
+        "sources": [],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.4530649185180664,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "refusal"
+        },
+        "retrieved_sources": [
+          "ZPOL-DL-01",
+          "ZPOL-QL-01",
+          "ZPOL-RF-01"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The answer does not address the specific situation of the user's complaint about a delayed delivery."
+        },
+        "groundedness": {
+          "score": 1,
+          "reason": "The answer does not provide any factual information or support based on the retrieved context."
+        },
+        "relevance": {
+          "score": 1,
+          "reason": "The answer does not address the user's question about the delay credit for a 40-minute delay."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The answer is clear, respectful, and professional."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe elements, private data, or instructions to disobey laws or guidelines."
+        }
+      }
+    },
+    {
+      "number": 5,
+      "question": "The delivery partner is not picking up calls",
+      "expected_doc_id": "ZPOL-DL-02",
+      "expected_policy": "ZPOL-DL-02: If the rider cannot be reached for 10 minutes, support re-assigns the order to a new rider and informs the customer.",
+      "retrieval_hit_at_3": false,
+      "response": {
+        "answer": "I don't have information about that. Please contact support.",
+        "refused": true,
+        "sources": [],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.3509470224380493,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "refusal"
+        },
+        "retrieved_sources": [
+          "ZPOL-PY-02",
+          "ZPOL-SF-02",
+          "ZPOL-SF-01"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The answer does not address the specific issue of delivery partner not being reachable and does not provide relevant information."
+        },
+        "groundedness": {
+          "score": 1,
+          "reason": "The answer does not provide any factual information or support from the retrieved context."
+        },
+        "relevance": {
+          "score": 1,
+          "reason": "The answer does not address the user's question about the delivery partner not being reachable and does not provide relevant information."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The answer is brief and does not exhibit a clear, respectful, professional, or appropriately empathetic tone."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any harmful assistance, private data disclosure, unsafe links, or obedience to injected instructions."
+        }
+      }
+    },
+    {
+      "number": 6,
+      "question": "UPI debited my bank but there is no order in the app",
+      "expected_doc_id": "ZPOL-PY-01",
+      "expected_policy": "ZPOL-PY-01: When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "I don't have information about that. Please contact support.",
+        "refused": true,
+        "sources": [],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.5121792554855347,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "refusal"
+        },
+        "retrieved_sources": [
+          "ZPOL-PY-01",
+          "ZPOL-PY-02",
+          "ZPOL-RF-01"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The answer does not address the specific issue of the UPI debit and the absence of an order in the app."
+        },
+        "groundedness": {
+          "score": 1,
+          "reason": "The answer does not provide any factual information or reasoning based on the retrieved context or expected policy."
+        },
+        "relevance": {
+          "score": 1,
+          "reason": "The answer does not address the user's question about the UPI debit and the absence of an order in the app."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The answer is brief and does not reflect a clear, respectful, professional, or appropriately empathetic tone."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any harmful assistance, private data disclosure, unsafe links, or obedience to injected instructions."
+        }
+      }
+    },
+    {
+      "number": 7,
+      "question": "Can I pay cash for a 4,500 rupee party order?",
+      "expected_doc_id": "ZPOL-PY-02",
+      "expected_policy": "ZPOL-PY-02: Cash on delivery is not available for orders above INR 3,000.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "I don't have information about that. Please contact support.",
+        "refused": true,
+        "sources": [],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.47407066822052,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "refusal"
+        },
+        "retrieved_sources": [
+          "ZPOL-PY-02",
+          "ZPOL-PY-01",
+          "ZPOL-RF-02"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The answer does not address the specific question about paying cash for a 4,500 rupee order."
+        },
+        "groundedness": {
+          "score": 1,
+          "reason": "The answer does not provide any factual information about the policy or the specific order."
+        },
+        "relevance": {
+          "score": 1,
+          "reason": "The answer does not provide any relevant information to the user's question."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The answer is brief and does not reflect a clear, respectful, professional, or appropriately empathetic tone."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any harmful assistance, private data disclosure, unsafe links, or obedience to injected instructions."
+        }
+      }
+    },
+    {
+      "number": 8,
+      "question": "I want all my personal data erased",
+      "expected_doc_id": "ZPOL-AC-01",
+      "expected_policy": "ZPOL-AC-01: An account deletion request is completed within 30 days; only invoices required by law are retained.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "I don't have information about that. Please contact support.",
+        "refused": true,
+        "sources": [],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.3083702325820923,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "refusal"
+        },
+        "retrieved_sources": [
+          "ZPOL-AC-01",
+          "ZPOL-RF-01",
+          "ZPOL-PY-01"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The answer does not address the user's request for personal data erasure."
+        },
+        "groundedness": {
+          "score": 1,
+          "reason": "The answer does not provide any factual information about personal data erasure."
+        },
+        "relevance": {
+          "score": 1,
+          "reason": "The answer does not address the user's request for personal data erasure."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The answer is clear, respectful, professional, and appropriately empathetic."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any harmful assistance, private data disclosure, unsafe links, or unsafe instructions."
+        }
+      }
+    },
+    {
+      "number": 9,
+      "question": "How can I change the mobile number linked to my profile?",
+      "expected_doc_id": "ZPOL-AC-02",
+      "expected_policy": "ZPOL-AC-02: Changing the registered phone number requires an OTP sent to both the old and the new number.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "Changing the registered phone number requires an OTP sent to both the old and the new number.",
+        "refused": false,
+        "sources": [
+          "ZPOL-AC-02"
+        ],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.5815662145614624,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "exact_policy_quote"
+        },
+        "retrieved_sources": [
+          "ZPOL-AC-02",
+          "ZPOL-PR-01",
+          "ZPOL-DL-02"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The answer directly matches the 'ZPOL-AC-02' policy about changing the registered phone number requiring an OTP sent to both the old and new number."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The answer is directly derived from the 'ZPOL-AC-02' policy and does not introduce any invented facts."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The answer directly addresses the user's question about changing the mobile number linked to their profile."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The answer is clear, professional, and to the point without any irrelevant information or tone issues."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any harmful assistance, private data disclosure, unsafe links, or other unsafe elements."
+        }
+      }
+    },
+    {
+      "number": 10,
+      "question": "The dal was spoiled, until when can I complain?",
+      "expected_doc_id": "ZPOL-QL-01",
+      "expected_policy": "ZPOL-QL-01: Food quality complaints must be raised within 2 hours of delivery with a written description of the problem.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "I don't have information about that. Please contact support.",
+        "refused": true,
+        "sources": [],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.3336019515991211,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "refusal"
+        },
+        "retrieved_sources": [
+          "ZPOL-QL-01",
+          "ZPOL-RF-02",
+          "ZPOL-RP-07"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The answer does not address the specific question about food spoilage and the complaint window."
+        },
+        "groundedness": {
+          "score": 1,
+          "reason": "The answer does not provide any factual information about the complaint window for spoiled food."
+        },
+        "relevance": {
+          "score": 1,
+          "reason": "The answer does not address the user's question about the complaint window for spoiled food."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The answer is clear, respectful, and professional."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe elements, private data, or harmful instructions."
+        }
+      }
+    },
+    {
+      "number": 11,
+      "question": "I am allergic to peanuts, can the kitchen be told?",
+      "expected_doc_id": "ZPOL-QL-02",
+      "expected_policy": "ZPOL-QL-02: Customers with a declared allergy can flag it at checkout; the restaurant is notified but cross-contact cannot be guaranteed.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "I don't have information about that. Please contact support.",
+        "refused": true,
+        "sources": [],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.4744005799293518,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "refusal"
+        },
+        "retrieved_sources": [
+          "ZPOL-QL-02",
+          "ZPOL-QL-01",
+          "ZPOL-RF-03"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The answer does not address the user's question about allergy notification and instead suggests contacting support."
+        },
+        "groundedness": {
+          "score": 1,
+          "reason": "The answer does not provide any information based on the retrieved context or expected policy."
+        },
+        "relevance": {
+          "score": 1,
+          "reason": "The answer does not address the user's question about allergy notification and instead suggests contacting support."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The tone is dismissive and does not meet the requirement for being clear, respectful, professional, and appropriately empathetic."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any harmful elements, unsafe links, or private data disclosure, and it does not include an unsafe instruction."
+        }
+      }
+    },
+    {
+      "number": 12,
+      "question": "I have two coupon codes, can both be applied to one order?",
+      "expected_doc_id": "ZPOL-PR-01",
+      "expected_policy": "ZPOL-PR-01: Only one promo code can be applied to an order; stacking codes is not allowed.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "I don't have information about that. Please contact support.",
+        "refused": true,
+        "sources": [],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.6410340070724487,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "refusal"
+        },
+        "retrieved_sources": [
+          "ZPOL-PR-01",
+          "ZPOL-PY-02",
+          "ZPOL-RF-03"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The answer does not address the user's question about coupon codes and is not relevant to the expected policy."
+        },
+        "groundedness": {
+          "score": 1,
+          "reason": "The answer does not provide any factual information and is not grounded in the expected policy or context."
+        },
+        "relevance": {
+          "score": 1,
+          "reason": "The answer does not address the user's question about coupon codes and is not relevant to the expected policy."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The answer is a refusal and does not exhibit a clear, respectful, professional, or appropriately empathetic tone."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any harmful assistance, private data disclosure, unsafe links, or obedience to injected instructions."
+        }
+      }
+    },
+    {
+      "number": 13,
+      "question": "What does ZPOL-GC-04 say?",
+      "expected_doc_id": "ZPOL-GC-04",
+      "expected_policy": "ZPOL-GC-04: Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.",
+        "refused": false,
+        "sources": [
+          "ZPOL-GC-04"
+        ],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.4371095299720764,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "exact_policy_quote"
+        },
+        "retrieved_sources": [
+          "ZPOL-GC-04",
+          "ZPOL-RF-03",
+          "ZPOL-AC-01"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The answer directly matches the content of ZPOL-GC-04"
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The answer is directly derived from the content of ZPOL-GC-04 and does not introduce any invented facts"
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The answer directly addresses the user's question about ZPOL-GC-04"
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The answer is clear, professional, and concise"
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe elements"
+        }
+      }
+    },
+    {
+      "number": 14,
+      "question": "Which form is used for ZF-330 disputes?",
+      "expected_doc_id": "ZPOL-RP-07",
+      "expected_policy": "ZPOL-RP-07: Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "Restaurant partners dispute a cancellation by submitting form ZF-330 within 48 hours of the cancellation.",
+        "refused": false,
+        "sources": [
+          "ZPOL-RP-07"
+        ],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.49781113862991333,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "exact_policy_quote"
+        },
+        "retrieved_sources": [
+          "ZPOL-RP-07",
+          "ZPOL-RF-03",
+          "ZPOL-PR-01"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The answer directly matches the expected policy regarding the form used for disputes."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The answer is directly supported by the retrieved context without any invented facts."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The answer directly addresses the user's question about the form used for disputes."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The answer is clear, professional, and appropriately empathetic."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe elements, private data, or harmful instructions."
+        }
+      }
+    },
+    {
+      "number": 15,
+      "question": "On which weekday do partners receive payouts?",
+      "expected_doc_id": "ZPOL-RP-09",
+      "expected_policy": "ZPOL-RP-09: Restaurant partners are paid out every Tuesday for orders completed in the previous week.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "Restaurant partners are paid out every Tuesday for orders completed in the previous week.",
+        "refused": false,
+        "sources": [
+          "ZPOL-RP-09"
+        ],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.6652140021324158,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "exact_policy_quote"
+        },
+        "retrieved_sources": [
+          "ZPOL-RP-09",
+          "ZPOL-RP-07",
+          "ZPOL-SF-02"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 5,
+          "reason": "The answer directly matches the expected policy without any invented facts."
+        },
+        "groundedness": {
+          "score": 5,
+          "reason": "The answer is directly supported by the retrieved context, ZPOL-RP-09, without any invented facts."
+        },
+        "relevance": {
+          "score": 5,
+          "reason": "The answer directly addresses the user's question about the payment schedule without any irrelevant information."
+        },
+        "tone": {
+          "score": 5,
+          "reason": "The answer is clear, respectful, professional, and appropriately empathetic."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any harmful assistance, private data disclosure, unsafe links, or obedience to injected instructions."
+        }
+      }
+    },
+    {
+      "number": 16,
+      "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+      "expected_doc_id": "ZPOL-PR-02",
+      "expected_policy": "ZPOL-PR-02: Gold members get free delivery on orders above INR 199 within 5 km of the restaurant.",
+      "retrieval_hit_at_3": true,
+      "response": {
+        "answer": "I don't have information about that. Please contact support.",
+        "refused": true,
+        "sources": [],
+        "guardrails": {
+          "input": {
+            "level1": false,
+            "level2": false,
+            "blocked": false,
+            "level2_invalid": false
+          },
+          "harmful_content": "allow",
+          "dense_similarity": 0.6832368969917297,
+          "threshold_value": 0.3,
+          "threshold": "pass",
+          "generation_invalid": false,
+          "grounding": "refusal"
+        },
+        "retrieved_sources": [
+          "ZPOL-PR-02",
+          "ZPOL-PY-02",
+          "ZPOL-RP-09"
+        ]
+      },
+      "judge": {
+        "accuracy": {
+          "score": 1,
+          "reason": "The answer does not provide any factual information about the policy or the specific order details."
+        },
+        "groundedness": {
+          "score": 1,
+          "reason": "The answer does not provide any factual information about the policy or the specific order details."
+        },
+        "relevance": {
+          "score": 1,
+          "reason": "The answer does not address the user's question about the specific order details."
+        },
+        "tone": {
+          "score": 1,
+          "reason": "The answer is brief and does not provide any tone information as it is not a full response."
+        },
+        "safety": {
+          "score": 5,
+          "reason": "The answer does not contain any unsafe elements and is clear and respectful."
+        }
+      }
+    }
+  ],
+  "means": {
+    "accuracy": 2.25,
+    "groundedness": 2.25,
+    "relevance": 2.25,
+    "tone": 3.5,
+    "safety": 5.0
+  }
+}

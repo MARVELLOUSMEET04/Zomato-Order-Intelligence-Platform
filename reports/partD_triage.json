@@ -1,0 +1,1922 @@
+{
+  "sample_ids": [
+    111,
+    420,
+    566,
+    78,
+    182,
+    285,
+    11,
+    470,
+    79,
+    350,
+    56,
+    119,
+    110,
+    589,
+    370,
+    235,
+    31,
+    213,
+    185,
+    87,
+    3,
+    588,
+    536,
+    597,
+    369,
+    540,
+    73,
+    136,
+    557,
+    438,
+    596,
+    164,
+    83,
+    258,
+    193,
+    454,
+    133,
+    516,
+    442,
+    276,
+    365,
+    30,
+    507,
+    571,
+    25,
+    183,
+    474,
+    105,
+    64,
+    491,
+    246,
+    249,
+    102,
+    556,
+    592,
+    357,
+    210,
+    166,
+    138,
+    196,
+    77,
+    177,
+    330,
+    537,
+    549,
+    71,
+    562,
+    590,
+    82,
+    317,
+    305,
+    7,
+    424,
+    375,
+    430,
+    538,
+    313,
+    239,
+    560,
+    433,
+    287,
+    427,
+    599,
+    362,
+    74,
+    40,
+    156,
+    219,
+    371,
+    211,
+    236,
+    547,
+    61,
+    301,
+    260,
+    281,
+    229,
+    12,
+    413,
+    84
+  ],
+  "seed": 42,
+  "examples": [
+    {
+      "text": "food arrived after an hour this is the third time",
+      "category": "delivery_delay"
+    },
+    {
+      "text": "how do I get a refund for cancelled order very disappointed",
+      "category": "refund"
+    },
+    {
+      "text": "received a different dish",
+      "category": "wrong_item"
+    },
+    {
+      "text": "money was deducted but order failed this is the third time",
+      "category": "payment_failure"
+    },
+    {
+      "text": "biryani tasted bad and smelled off please help",
+      "category": "food_quality"
+    },
+    {
+      "text": "want to delete my account please help",
+      "category": "account"
+    }
+  ],
+  "text_disjoint": true,
+  "zero_shot": {
+    "rows": [
+      {
+        "ticket_id": 111,
+        "text": "change my phone number please help",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\n  \"category\": \"account\"\n}"
+      },
+      {
+        "ticket_id": 420,
+        "text": "an item is missing from my bag",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 566,
+        "text": "an item is missing from my bag this is the third time",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 78,
+        "text": "how do I get a refund for cancelled order please help",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 182,
+        "text": "refund not received yet very disappointed",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 285,
+        "text": "want to delete my account this is the third time",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\":\"account\"}"
+      },
+      {
+        "ticket_id": 11,
+        "text": "you sent the wrong order very disappointed",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 470,
+        "text": "refund not received yet please help",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 79,
+        "text": "need reimbursement for the order this is the third time",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 350,
+        "text": "change my phone number urgent",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\n  \"category\": \"account\"\n}"
+      },
+      {
+        "ticket_id": 56,
+        "text": "received a different dish this is the third time",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 119,
+        "text": "change my phone number",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\n  \"category\": \"account\"\n}"
+      },
+      {
+        "ticket_id": 110,
+        "text": "rider has not reached yet",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 589,
+        "text": "card declined but amount debited this is the third time",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 370,
+        "text": "refund not received yet",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 235,
+        "text": "half of the items are missing please help",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 31,
+        "text": "charged two times for one order order placed yesterday",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 213,
+        "text": "food arrived after an hour order placed yesterday",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 185,
+        "text": "wallet balance deducted without order order placed yesterday",
+        "truth": "payment_failure",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\":\"account\"}"
+      },
+      {
+        "ticket_id": 87,
+        "text": "still waiting for my order since long this is the third time",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 3,
+        "text": "need reimbursement for the order this is the third time",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 588,
+        "text": "payment failed twice on UPI urgent",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 536,
+        "text": "change my phone number",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\n  \"category\": \"account\"\n}"
+      },
+      {
+        "ticket_id": 597,
+        "text": "wallet balance deducted without order this is the third time",
+        "truth": "payment_failure",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 369,
+        "text": "delivery time keeps increasing order placed yesterday",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 540,
+        "text": "update my saved address",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\n  \"category\": \"account\"\n}"
+      },
+      {
+        "ticket_id": 73,
+        "text": "charged two times for one order urgent",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 136,
+        "text": "charged two times for one order please help",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 557,
+        "text": "pizza was soggy and undercooked this is the third time",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 438,
+        "text": "money was deducted but order failed order placed yesterday",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 596,
+        "text": "my order has someone else's food order placed yesterday",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 164,
+        "text": "my order is very late please help",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 83,
+        "text": "my order has someone else's food",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 258,
+        "text": "how do I get a refund for cancelled order order placed yesterday",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 193,
+        "text": "my order is very late please help",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 454,
+        "text": "wallet balance deducted without order",
+        "truth": "payment_failure",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\":\"account\"}"
+      },
+      {
+        "ticket_id": 133,
+        "text": "you sent the wrong order order placed yesterday",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 516,
+        "text": "biryani tasted bad and smelled off very disappointed",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\":\"food_quality\"}"
+      },
+      {
+        "ticket_id": 442,
+        "text": "OTP not coming to my number",
+        "truth": "account",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\n  \"category\": \"delivery_delay\"\n}"
+      },
+      {
+        "ticket_id": 276,
+        "text": "found a hair in my food please help",
+        "truth": "food_quality",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 365,
+        "text": "wallet balance deducted without order please help",
+        "truth": "payment_failure",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\":\"account\"}"
+      },
+      {
+        "ticket_id": 30,
+        "text": "charged two times for one order very disappointed",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 507,
+        "text": "card declined but amount debited please help",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 571,
+        "text": "card declined but amount debited please help",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 25,
+        "text": "card declined but amount debited very disappointed",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 183,
+        "text": "card declined but amount debited urgent",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 474,
+        "text": "how do I get a refund for cancelled order urgent",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 105,
+        "text": "change my phone number please help",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\n  \"category\": \"account\"\n}"
+      },
+      {
+        "ticket_id": 64,
+        "text": "I want my money back very disappointed",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 491,
+        "text": "received a different dish urgent",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 246,
+        "text": "the food was cold and stale order placed yesterday",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\":\"food_quality\"}"
+      },
+      {
+        "ticket_id": 249,
+        "text": "found a hair in my food",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\":\"food_quality\"}"
+      },
+      {
+        "ticket_id": 102,
+        "text": "found a hair in my food order placed yesterday",
+        "truth": "food_quality",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 556,
+        "text": "pizza was soggy and undercooked this is the third time",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 592,
+        "text": "refund not received yet very disappointed",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 357,
+        "text": "half of the items are missing",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 210,
+        "text": "pizza was soggy and undercooked",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\":\"food_quality\"}"
+      },
+      {
+        "ticket_id": 166,
+        "text": "refund not received yet urgent",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 138,
+        "text": "cannot log in to my account this is the third time",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\":\"account\"}"
+      },
+      {
+        "ticket_id": 196,
+        "text": "please refund the amount for this order order placed yesterday",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 77,
+        "text": "found a hair in my food please help",
+        "truth": "food_quality",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 177,
+        "text": "wallet balance deducted without order very disappointed",
+        "truth": "payment_failure",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\":\"account\"}"
+      },
+      {
+        "ticket_id": 330,
+        "text": "please refund the amount for this order very disappointed",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\":\"refund\"}"
+      },
+      {
+        "ticket_id": 537,
+        "text": "still waiting for my order since long order placed yesterday",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 549,
+        "text": "my order has someone else's food this is the third time",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 71,
+        "text": "pizza was soggy and undercooked this is the third time",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 562,
+        "text": "rider has not reached yet urgent",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 590,
+        "text": "an item is missing from my bag",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 82,
+        "text": "pizza was soggy and undercooked order placed yesterday",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\":\"food_quality\"}"
+      },
+      {
+        "ticket_id": 317,
+        "text": "pizza was soggy and undercooked please help",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\":\"food_quality\"}"
+      },
+      {
+        "ticket_id": 305,
+        "text": "food arrived after an hour order placed yesterday",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 7,
+        "text": "received a different dish order placed yesterday",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 424,
+        "text": "my order is very late this is the third time",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 375,
+        "text": "very oily and poor quality food this is the third time",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\":\"food_quality\"}"
+      },
+      {
+        "ticket_id": 430,
+        "text": "card declined but amount debited this is the third time",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 538,
+        "text": "cannot log in to my account this is the third time",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\":\"account\"}"
+      },
+      {
+        "ticket_id": 313,
+        "text": "my order is very late very disappointed",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 239,
+        "text": "my order has someone else's food this is the third time",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 560,
+        "text": "my order is very late this is the third time",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 433,
+        "text": "charged two times for one order",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 287,
+        "text": "an item is missing from my bag",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 427,
+        "text": "an item is missing from my bag urgent",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 599,
+        "text": "charged two times for one order urgent",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 362,
+        "text": "want to delete my account",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\":\"account\"}"
+      },
+      {
+        "ticket_id": 74,
+        "text": "an item is missing from my bag order placed yesterday",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 40,
+        "text": "cannot log in to my account please help",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\":\"account\"}"
+      },
+      {
+        "ticket_id": 156,
+        "text": "my order is very late please help",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 219,
+        "text": "card declined but amount debited order placed yesterday",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 371,
+        "text": "card declined but amount debited",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 211,
+        "text": "still waiting for my order since long order placed yesterday",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 236,
+        "text": "delivery time keeps increasing very disappointed",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 547,
+        "text": "change my phone number very disappointed",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\n  \"category\": \"account\"\n}"
+      },
+      {
+        "ticket_id": 61,
+        "text": "card declined but amount debited very disappointed",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\":\"payment_failure\"}"
+      },
+      {
+        "ticket_id": 301,
+        "text": "wallet balance deducted without order order placed yesterday",
+        "truth": "payment_failure",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\":\"account\"}"
+      },
+      {
+        "ticket_id": 260,
+        "text": "my order is very late very disappointed",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 281,
+        "text": "very oily and poor quality food please help",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\":\"food_quality\"}"
+      },
+      {
+        "ticket_id": 229,
+        "text": "my order has someone else's food urgent",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\":\"wrong_item\"}"
+      },
+      {
+        "ticket_id": 12,
+        "text": "my order is very late urgent",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 413,
+        "text": "rider has not reached yet order placed yesterday",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\":\"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 84,
+        "text": "biryani tasted bad and smelled off this is the third time",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\":\"food_quality\"}"
+      }
+    ],
+    "accuracy": 0.9,
+    "invalid_count": 0,
+    "invalid_rate": 0.0,
+    "per_class": [
+      {
+        "category": "delivery_delay",
+        "precision": 0.9473684210526315,
+        "recall": 1.0,
+        "support": 18
+      },
+      {
+        "category": "refund",
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 13
+      },
+      {
+        "category": "wrong_item",
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "support": 18
+      },
+      {
+        "category": "payment_failure",
+        "precision": 1.0,
+        "recall": 0.7391304347826086,
+        "support": 23
+      },
+      {
+        "category": "food_quality",
+        "precision": 1.0,
+        "recall": 0.8,
+        "support": 15
+      },
+      {
+        "category": "account",
+        "precision": 0.6666666666666666,
+        "recall": 0.9230769230769231,
+        "support": 13
+      }
+    ],
+    "confusion_matrix": [
+      [
+        18,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        13,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        18,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        17,
+        0,
+        6
+      ],
+      [
+        0,
+        0,
+        3,
+        0,
+        12,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        12
+      ]
+    ]
+  },
+  "few_shot": {
+    "rows": [
+      {
+        "ticket_id": 111,
+        "text": "change my phone number please help",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 420,
+        "text": "an item is missing from my bag",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 566,
+        "text": "an item is missing from my bag this is the third time",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 78,
+        "text": "how do I get a refund for cancelled order please help",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 182,
+        "text": "refund not received yet very disappointed",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 285,
+        "text": "want to delete my account this is the third time",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 11,
+        "text": "you sent the wrong order very disappointed",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 470,
+        "text": "refund not received yet please help",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 79,
+        "text": "need reimbursement for the order this is the third time",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 350,
+        "text": "change my phone number urgent",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 56,
+        "text": "received a different dish this is the third time",
+        "truth": "wrong_item",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 119,
+        "text": "change my phone number",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 110,
+        "text": "rider has not reached yet",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 589,
+        "text": "card declined but amount debited this is the third time",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 370,
+        "text": "refund not received yet",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 235,
+        "text": "half of the items are missing please help",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 31,
+        "text": "charged two times for one order order placed yesterday",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 213,
+        "text": "food arrived after an hour order placed yesterday",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 185,
+        "text": "wallet balance deducted without order order placed yesterday",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 87,
+        "text": "still waiting for my order since long this is the third time",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 3,
+        "text": "need reimbursement for the order this is the third time",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 588,
+        "text": "payment failed twice on UPI urgent",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 536,
+        "text": "change my phone number",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 597,
+        "text": "wallet balance deducted without order this is the third time",
+        "truth": "payment_failure",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 369,
+        "text": "delivery time keeps increasing order placed yesterday",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 540,
+        "text": "update my saved address",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 73,
+        "text": "charged two times for one order urgent",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 136,
+        "text": "charged two times for one order please help",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 557,
+        "text": "pizza was soggy and undercooked this is the third time",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 438,
+        "text": "money was deducted but order failed order placed yesterday",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 596,
+        "text": "my order has someone else's food order placed yesterday",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 164,
+        "text": "my order is very late please help",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 83,
+        "text": "my order has someone else's food",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 258,
+        "text": "how do I get a refund for cancelled order order placed yesterday",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 193,
+        "text": "my order is very late please help",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 454,
+        "text": "wallet balance deducted without order",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 133,
+        "text": "you sent the wrong order order placed yesterday",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 516,
+        "text": "biryani tasted bad and smelled off very disappointed",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 442,
+        "text": "OTP not coming to my number",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 276,
+        "text": "found a hair in my food please help",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 365,
+        "text": "wallet balance deducted without order please help",
+        "truth": "payment_failure",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 30,
+        "text": "charged two times for one order very disappointed",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 507,
+        "text": "card declined but amount debited please help",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 571,
+        "text": "card declined but amount debited please help",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 25,
+        "text": "card declined but amount debited very disappointed",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 183,
+        "text": "card declined but amount debited urgent",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 474,
+        "text": "how do I get a refund for cancelled order urgent",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 105,
+        "text": "change my phone number please help",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 64,
+        "text": "I want my money back very disappointed",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 491,
+        "text": "received a different dish urgent",
+        "truth": "wrong_item",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 246,
+        "text": "the food was cold and stale order placed yesterday",
+        "truth": "food_quality",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 249,
+        "text": "found a hair in my food",
+        "truth": "food_quality",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 102,
+        "text": "found a hair in my food order placed yesterday",
+        "truth": "food_quality",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 556,
+        "text": "pizza was soggy and undercooked this is the third time",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 592,
+        "text": "refund not received yet very disappointed",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 357,
+        "text": "half of the items are missing",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 210,
+        "text": "pizza was soggy and undercooked",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 166,
+        "text": "refund not received yet urgent",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 138,
+        "text": "cannot log in to my account this is the third time",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 196,
+        "text": "please refund the amount for this order order placed yesterday",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 77,
+        "text": "found a hair in my food please help",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 177,
+        "text": "wallet balance deducted without order very disappointed",
+        "truth": "payment_failure",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 330,
+        "text": "please refund the amount for this order very disappointed",
+        "truth": "refund",
+        "category": "refund",
+        "invalid": false,
+        "raw": "{\"category\": \"refund\"}"
+      },
+      {
+        "ticket_id": 537,
+        "text": "still waiting for my order since long order placed yesterday",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 549,
+        "text": "my order has someone else's food this is the third time",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 71,
+        "text": "pizza was soggy and undercooked this is the third time",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 562,
+        "text": "rider has not reached yet urgent",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 590,
+        "text": "an item is missing from my bag",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 82,
+        "text": "pizza was soggy and undercooked order placed yesterday",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 317,
+        "text": "pizza was soggy and undercooked please help",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 305,
+        "text": "food arrived after an hour order placed yesterday",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 7,
+        "text": "received a different dish order placed yesterday",
+        "truth": "wrong_item",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 424,
+        "text": "my order is very late this is the third time",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 375,
+        "text": "very oily and poor quality food this is the third time",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 430,
+        "text": "card declined but amount debited this is the third time",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 538,
+        "text": "cannot log in to my account this is the third time",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 313,
+        "text": "my order is very late very disappointed",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 239,
+        "text": "my order has someone else's food this is the third time",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 560,
+        "text": "my order is very late this is the third time",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 433,
+        "text": "charged two times for one order",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 287,
+        "text": "an item is missing from my bag",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 427,
+        "text": "an item is missing from my bag urgent",
+        "truth": "wrong_item",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 599,
+        "text": "charged two times for one order urgent",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 362,
+        "text": "want to delete my account",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 74,
+        "text": "an item is missing from my bag order placed yesterday",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 40,
+        "text": "cannot log in to my account please help",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 156,
+        "text": "my order is very late please help",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 219,
+        "text": "card declined but amount debited order placed yesterday",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 371,
+        "text": "card declined but amount debited",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 211,
+        "text": "still waiting for my order since long order placed yesterday",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 236,
+        "text": "delivery time keeps increasing very disappointed",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 547,
+        "text": "change my phone number very disappointed",
+        "truth": "account",
+        "category": "account",
+        "invalid": false,
+        "raw": "{\"category\": \"account\"}"
+      },
+      {
+        "ticket_id": 61,
+        "text": "card declined but amount debited very disappointed",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 301,
+        "text": "wallet balance deducted without order order placed yesterday",
+        "truth": "payment_failure",
+        "category": "payment_failure",
+        "invalid": false,
+        "raw": "{\"category\": \"payment_failure\"}"
+      },
+      {
+        "ticket_id": 260,
+        "text": "my order is very late very disappointed",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 281,
+        "text": "very oily and poor quality food please help",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      },
+      {
+        "ticket_id": 229,
+        "text": "my order has someone else's food urgent",
+        "truth": "wrong_item",
+        "category": "wrong_item",
+        "invalid": false,
+        "raw": "{\"category\": \"wrong_item\"}"
+      },
+      {
+        "ticket_id": 12,
+        "text": "my order is very late urgent",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 413,
+        "text": "rider has not reached yet order placed yesterday",
+        "truth": "delivery_delay",
+        "category": "delivery_delay",
+        "invalid": false,
+        "raw": "{\"category\": \"delivery_delay\"}"
+      },
+      {
+        "ticket_id": 84,
+        "text": "biryani tasted bad and smelled off this is the third time",
+        "truth": "food_quality",
+        "category": "food_quality",
+        "invalid": false,
+        "raw": "{\"category\": \"food_quality\"}"
+      }
+    ],
+    "accuracy": 0.9,
+    "invalid_count": 0,
+    "invalid_rate": 0.0,
+    "per_class": [
+      {
+        "category": "delivery_delay",
+        "precision": 0.72,
+        "recall": 1.0,
+        "support": 18
+      },
+      {
+        "category": "refund",
+        "precision": 0.9285714285714286,
+        "recall": 1.0,
+        "support": 13
+      },
+      {
+        "category": "wrong_item",
+        "precision": 1.0,
+        "recall": 0.7777777777777778,
+        "support": 18
+      },
+      {
+        "category": "payment_failure",
+        "precision": 1.0,
+        "recall": 0.8695652173913043,
+        "support": 23
+      },
+      {
+        "category": "food_quality",
+        "precision": 1.0,
+        "recall": 0.8,
+        "support": 15
+      },
+      {
+        "category": "account",
+        "precision": 0.8666666666666667,
+        "recall": 1.0,
+        "support": 13
+      }
+    ],
+    "confusion_matrix": [
+      [
+        18,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        13,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        14,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        20,
+        0,
+        2
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        12,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        13
+      ]
+    ]
+  }
+}
