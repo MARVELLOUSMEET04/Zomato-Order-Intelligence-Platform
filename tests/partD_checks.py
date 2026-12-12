@@ -178,4 +178,4 @@ if __name__ == "__main__":
     os.environ["PARTD_EVAL_CACHE"] = "1"
     check_results()
     check_runtime()
-    print("Part D checks passed. Human accuracy comparison remains pending until eight user scores are provided.")
+    print("Part D checks passed. Human accuracy comparison", human_agreement()["status"])

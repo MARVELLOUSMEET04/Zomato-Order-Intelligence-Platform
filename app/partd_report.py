@@ -134,7 +134,7 @@ def render_report():
                  "## 6. Answer judge and cascading failures",
                  "The five-dimension 1-5 rubric is in `prompts/judge_rubric.txt`. The same local model judges all 16 generated answers "
                  "against the expected policy and retrieved context. Each score has a short reason in `partD_answers.json`. "
-                 "Using the generator model as judge may introduce shared bias; the pending human comparison is necessary to assess agreement.",
+                 "Using the generator model as judge may introduce shared bias. The human comparison measures agreement on a sample of eight answers.",
                  f"**Observed answer-quality limitation:** {sum(r['response']['refused'] for r in answers['rows'])}/16 golden questions "
                  f"receive a final refusal, despite {sum(r['dense_similarity'] >= config['threshold'] for r in retrieval['rows'])}/16 "
                  f"passing the dense threshold. Mean judge accuracy is {answers['means']['accuracy']:.6f}/5. "
@@ -150,9 +150,11 @@ def render_report():
                  table(["Q", "Answer", "Sources", "Accuracy reason"],
                        [[r["number"], r["response"]["answer"], ', '.join(r["response"]["sources"]), r["judge"]["accuracy"]["reason"]] for r in answers["rows"]]),
                  "### Human comparison", json.dumps(agreement, indent=2),
-                 "Eight answers with expected policy text and the complete rubric are prepared in `partD_human_scoring.md`. "
-                 "Enter only your own accuracy ratings in `partD_human_scores.json`, then run the report command. "
-                 "Mean absolute difference and share within one point remain explicitly pending until all eight user scores are supplied.",
+                 (f"Human and judge accuracy scores differed by {agreement['mean_absolute_difference']:.3f} points on average "
+                  f"in absolute terms. They were within one point on {agreement['share_within_one_point']:.1%} of the eight answers. "
+                  "Agreement measures consistency between raters. Both can give a low rating to the same answer."
+                  if agreement["status"] == "complete" else
+                  "Enter all eight accuracy ratings in `partD_human_scores.json` using `partD_human_scoring.md`, then regenerate the report."),
                  "## Acceptance-criterion evidence checklist",
                  table(["Criterion from brief", "Status", "Evidence"], [
                      ["Both prompts, six disjoint examples, same 100 tickets, metrics, 6x6 matrices, invalid outputs", "PASS", "Section 1; partD_triage.json; prompts/triage_*.txt"],
@@ -180,7 +182,7 @@ def render_report():
                      ["scripts/partD_build_index.py; scripts/partD_evaluate.py; scripts/partD_probe.py; scripts/partD_verify.py; tests/partD_checks.py", "Rebuild, run, diagnose, verify, assert"],
                      ["reports/partD_index.json; reports/partD_triage.json; reports/partD_retrieval.json; reports/partD_guards.json; reports/partD_answers.json", "Per-case measured evidence"],
                      ["reports/partD_runtime.json; reports/partD_model_calls.json; reports/partD_verification_log.md", "Model identity, raw local inference evidence, exact commands/output"],
-                     ["reports/partD_support_assistant.md; reports/partD_human_scoring.md; reports/partD_human_scores.json; reports/partD_human_agreement.json", "Report, human scoring packet and pending agreement"]]),
+                     ["reports/partD_support_assistant.md; reports/partD_human_scoring.md; reports/partD_human_scores.json; reports/partD_human_agreement.json", "Report, human scoring packet and agreement results"]]),
                  "The existing `.gitignore` already excludes `chroma_store/`; it did not need an edit. Unrelated existing Part B edits and untracked local files are left untouched."]
     report = '\n\n'.join(sections) + '\n'
     (ROOT / "reports/partD_support_assistant.md").write_text(report, encoding="utf-8")

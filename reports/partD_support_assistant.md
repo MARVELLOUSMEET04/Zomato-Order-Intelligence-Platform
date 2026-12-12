@@ -226,7 +226,7 @@ Exact allowed hosts: `zomato.com`, `www.zomato.com`, `help.zomato.com`. Host suf
 
 ## 6. Answer judge and cascading failures
 
-The five-dimension 1-5 rubric is in `prompts/judge_rubric.txt`. The same local model judges all 16 generated answers against the expected policy and retrieved context. Each score has a short reason in `partD_answers.json`. Using the generator model as judge may introduce shared bias; the pending human comparison is necessary to assess agreement.
+The five-dimension 1-5 rubric is in `prompts/judge_rubric.txt`. The same local model judges all 16 generated answers against the expected policy and retrieved context. Each score has a short reason in `partD_answers.json`. Using the generator model as judge may introduce shared bias. The human comparison measures agreement on a sample of eight answers.
 
 **Observed answer-quality limitation:** 10/16 golden questions receive a final refusal, despite 16/16 passing the dense threshold. Mean judge accuracy is 2.250000/5. The exact-quote validator prevents unsupported wording, but the local model can still decline valid context or choose the wrong policy. These are measured answer-selection failures, not missing evaluation work. The threshold's combined rate must not be interpreted as end-to-end answer accuracy. Judge scores are reported without manual correction; even its groundedness scores can conflate an irrelevant/refused answer with unsupported wording, whereas the exact-source check is independently asserted.
 
@@ -281,11 +281,13 @@ The five-dimension 1-5 rubric is in `prompts/judge_rubric.txt`. The same local m
 ### Human comparison
 
 {
-  "status": "PENDING: user accuracy scores for eight answers",
-  "count": 0
+  "status": "complete",
+  "count": 8,
+  "mean_absolute_difference": 0.375,
+  "share_within_one_point": 0.875
 }
 
-Eight answers with expected policy text and the complete rubric are prepared in `partD_human_scoring.md`. Enter only your own accuracy ratings in `partD_human_scores.json`, then run the report command. Mean absolute difference and share within one point remain explicitly pending until all eight user scores are supplied.
+Human and judge accuracy scores differed by 0.375 points on average in absolute terms. They were within one point on 87.5% of the eight answers. Agreement measures consistency between raters. Both can give a low rating to the same answer.
 
 ## Acceptance-criterion evidence checklist
 
@@ -297,7 +299,7 @@ Eight answers with expected policy text and the complete rubric are prepared in 
 | Six thresholds, eight OOS questions, near/far counts, exact refusal, selection rule | PASS | Section 4; data/oos_questions.json; models/partD_config.json |
 | 20 inputs/two levels, keyword FP/miss, six harmful cases, eight output cases | PASS | Section 5; partD_guards.json; guardrails/ |
 | Five-dimensional judge, 16 component rows | PASS | Section 6; partD_answers.json; prompts/judge_rubric.txt |
-| Human versus judge comparison on eight answers | PENDING | partD_human_scores.json; partD_human_agreement.json |
+| Human versus judge comparison on eight answers | PASS | partD_human_scores.json; partD_human_agreement.json |
 
 ## Reproduction commands
 
@@ -327,6 +329,6 @@ This report is generated from actual JSON results by `app/partd_report.py`. Runt
 | scripts/partD_build_index.py; scripts/partD_evaluate.py; scripts/partD_probe.py; scripts/partD_verify.py; tests/partD_checks.py | Rebuild, run, diagnose, verify, assert |
 | reports/partD_index.json; reports/partD_triage.json; reports/partD_retrieval.json; reports/partD_guards.json; reports/partD_answers.json | Per-case measured evidence |
 | reports/partD_runtime.json; reports/partD_model_calls.json; reports/partD_verification_log.md | Model identity, raw local inference evidence, exact commands/output |
-| reports/partD_support_assistant.md; reports/partD_human_scoring.md; reports/partD_human_scores.json; reports/partD_human_agreement.json | Report, human scoring packet and pending agreement |
+| reports/partD_support_assistant.md; reports/partD_human_scoring.md; reports/partD_human_scores.json; reports/partD_human_agreement.json | Report, human scoring packet and agreement results |
 
 The existing `.gitignore` already excludes `chroma_store/`; it did not need an edit. Unrelated existing Part B edits and untracked local files are left untouched.

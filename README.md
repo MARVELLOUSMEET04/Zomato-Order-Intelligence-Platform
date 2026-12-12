@@ -128,7 +128,7 @@ Answers use extractive local-model generation: Qwen selects and quotes one compl
 
 The cache retains earlier prompt iterations as well as final requests. The current per-case results and generated report use the final prompt files; earlier cache records are not mixed into reported metrics.
 
-Human accuracy comparison is **pending**. Read `reports/partD_human_scoring.md` (eight answers plus expected policies and rubric), then enter your own 1-5 ratings in `reports/partD_human_scores.json` or provide the eight Q-number/rating pairs. No human scores are fabricated. After entering all eight scores:
+Human accuracy comparison is **complete** for all eight answers. The mean absolute difference was 0.375 points, with 7 of 8 scores within one point. See `reports/partD_human_scoring.md` for the rated answers and rubric. To regenerate the comparison from `reports/partD_human_scores.json`, run the following command.
 
 ```powershell
 $env:PYTHONPATH='.'

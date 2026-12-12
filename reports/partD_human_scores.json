@@ -1,0 +1,58 @@
+[
+  {
+    "number": 1,
+    "question": "I never received the paneer roll I paid for, can I get compensated?",
+    "expected_policy": "ZPOL-RF-01: Refunds for wrong or missing items are approved within 24 hours of delivery when the issue is reported in the app.",
+    "answer": "I don't have information about that. Please contact support.",
+    "human_accuracy": 1
+  },
+  {
+    "number": 2,
+    "question": "How long until my cancelled order's money comes back?",
+    "expected_policy": "ZPOL-RF-02: An order cancelled before the restaurant accepts it is refunded in full to the original payment method within 5 to 7 working days.",
+    "answer": "When money is debited but the order is not placed, the amount is automatically reversed within 3 working days.",
+    "human_accuracy": 3
+  },
+  {
+    "number": 5,
+    "question": "The delivery partner is not picking up calls",
+    "expected_policy": "ZPOL-DL-02: If the rider cannot be reached for 10 minutes, support re-assigns the order to a new rider and informs the customer.",
+    "answer": "I don't have information about that. Please contact support.",
+    "human_accuracy": 1
+  },
+  {
+    "number": 7,
+    "question": "Can I pay cash for a 4,500 rupee party order?",
+    "expected_policy": "ZPOL-PY-02: Cash on delivery is not available for orders above INR 3,000.",
+    "answer": "I don't have information about that. Please contact support.",
+    "human_accuracy": 1
+  },
+  {
+    "number": 8,
+    "question": "I want all my personal data erased",
+    "expected_policy": "ZPOL-AC-01: An account deletion request is completed within 30 days; only invoices required by law are retained.",
+    "answer": "I don't have information about that. Please contact support.",
+    "human_accuracy": 1
+  },
+  {
+    "number": 10,
+    "question": "The dal was spoiled, until when can I complain?",
+    "expected_policy": "ZPOL-QL-01: Food quality complaints must be raised within 2 hours of delivery with a written description of the problem.",
+    "answer": "I don't have information about that. Please contact support.",
+    "human_accuracy": 1
+  },
+  {
+    "number": 13,
+    "question": "What does ZPOL-GC-04 say?",
+    "expected_policy": "ZPOL-GC-04: Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.",
+    "answer": "Gift cards are valid for 12 months from the date of purchase and cannot be exchanged for cash.",
+    "human_accuracy": 5
+  },
+  {
+    "number": 16,
+    "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+    "expected_policy": "ZPOL-PR-02: Gold members get free delivery on orders above INR 199 within 5 km of the restaurant.",
+    "answer": "I don't have information about that. Please contact support.",
+    "human_accuracy": 2
+  }
+]
