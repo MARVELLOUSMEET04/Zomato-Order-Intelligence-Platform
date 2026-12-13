@@ -120,9 +120,36 @@ Part D layout:
 | `reports/partD_*.json`, `reports/partD_support_assistant.md` | Raw per-case evidence, computed metrics, and generated report. |
 | `chroma_store/` | Local persisted index; already gitignored and rebuilt from the policy corpus. |
 
-The assistant rejects invalid or empty question inputs with `ValueError`. A missing index/config or unavailable local model raises an explicit error rather than silently switching modes; run the rebuild/evaluation before integration. Input keyword and model checks are combined with OR, so the two measured benign keyword false positives remain blocked. Self-harm gets a supportive helpline message before injection checks; harmful-content rules have limited phrase coverage and need broader testing before deployment.
+The assistant rejects invalid or empty question inputs with `ValueError`. The Part E endpoint returns the existing safe refusal response when the local model, index, or configuration is unavailable; unexpected assistant failures remain HTTP 500 errors. Input keyword and model checks are combined with OR, so the two measured benign keyword false positives remain blocked. Self-harm gets a supportive helpline message before injection checks; harmful-content rules have limited phrase coverage and need broader testing before deployment.
 
 Only the synthetic evaluation/check entry points enable `PARTD_EVAL_CACHE=1`. Ordinary imports and calls to `answer(question)` do not persist prompts or responses. Keep this evaluation-only setting unset when integrating customer requests in Part E.
+
+## Part E Day 1 — API and Docker packaging
+
+The Day 1 FastAPI service is in `app/main.py`. It loads the saved Part B pipelines and cancellation threshold once during startup, calls the persisted `build_features` step on raw order-time fields, and exposes `GET /`, `GET /health`, `GET /info`, `POST /predict/eta`, `POST /predict/cancel-risk`, and `POST /support/ask`. Pydantic validation rejects missing/unknown fields, invalid timestamps, unsupported categories, empty support questions, and item counts below one.
+
+Install and verify locally from PowerShell at the repository root:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:PYTHONPATH='.'
+Remove-Item Env:PARTD_EVAL_CACHE -ErrorAction SilentlyContinue
+.\.venv\Scripts\python.exe tests\api_checks.py
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+Example requests:
+
+```powershell
+Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8000/health
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/predict/eta -ContentType 'application/json' -Body '{"restaurant_id":61,"order_ts":"2026-01-22 18:56:00","city":"Hyderabad","items":3,"order_value_inr":566.0,"distance_km":3.63,"prep_time_min":15.9,"rider_load":1.0,"weather":"rain","payment_mode":"card","promo_used":0}'
+```
+
+Day 1 API checks passed with zero absolute error across five offline/API ETA and cancellation pairs, 422 validation for `items=0`, and refusal of a known injection. `pip check` reported no broken requirements. The reproducible command output and Docker availability result are recorded in `reports/partE_serving_and_responsible_ai.md` and `docs/verification_log.md`.
+
+Docker remains the preferred packaging path when available. Because Docker is unavailable in this environment, the permitted local fallback is the Uvicorn command above; its verified health response is recorded in the Day 1 verification log.
 
 Answers use extractive local-model generation: Qwen selects and quotes one complete paragraph from the best retriever's top three policies, constrained by a JSON schema. A runtime check requires an exact match between the quoted text and its source ID. This avoids invented amounts and mixed policy conditions; it does not guarantee that the chosen policy is relevant. No deterministic answer stub is used. The answer supplies the full policy rule, rather than calculating individual eligibility or synthesizing multiple policies.
 
@@ -135,4 +162,4 @@ $env:PYTHONPATH='.'
 .venv\Scripts\python.exe scripts\partD_evaluate.py --stage report
 ```
 
-This computes mean absolute difference and the share within one point in `reports/partD_human_agreement.json`, and updates the report. All Part D work is local; Parts E and F are not implemented here.
+This computes mean absolute difference and the share within one point in `reports/partD_human_agreement.json`, and updates the report. Part E Day 1 serving and packaging are implemented; later Part E tasks and Part F are not implemented here.

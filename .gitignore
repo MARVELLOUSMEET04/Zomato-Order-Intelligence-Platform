@@ -2,4 +2,15 @@
 __pycache__/
 *.pyc
 logs/predictions.jsonl
+logs/
+prediction_logs/
 chroma_store/
+*.whl
+.vscode/
+.idea/
+*.code-workspace
+.env
+.env.*
+*.pem
+*.key
+.secrets/
