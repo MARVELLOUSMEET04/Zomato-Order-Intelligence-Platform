@@ -163,3 +163,20 @@ $env:PYTHONPATH='.'
 ```
 
 This computes mean absolute difference and the share within one point in `reports/partD_human_agreement.json`, and updates the report. Part E Day 1 serving and packaging are implemented; later Part E tasks and Part F are not implemented here.
+
+## Part E Day 2 - gates, monitoring and drift
+
+From the repository root using the existing Windows environment:
+
+```powershell
+$env:PYTHONPATH='.'
+Remove-Item Env:PARTD_EVAL_CACHE -ErrorAction SilentlyContinue
+.\.venv\Scripts\python.exe mlops\pipeline_gates.py
+.\.venv\Scripts\python.exe mlops\drift.py
+.\.venv\Scripts\python.exe tests\day2_monitoring_checks.py
+.\.venv\Scripts\python.exe tests\api_checks.py
+```
+
+The gates print individual reasons and exit nonzero on failure; use `--minority-min 0.02` to adjust the default 0.05 minority-share threshold when appropriate, and `--train` or `--test` to check alternate CSVs. Drift prints the unshifted and shifted comparison tables and exits nonzero if the requested drift expectations fail. The monitoring check sends 200 synthetic requests, prints latency percentiles and 20 privacy-safe records, then verifies error tracking. Metrics are process-local and reset on restart; runtime logs are ignored by Git.
+
+For the complete recorded verification, including a temporary constant-input failure and the Day 1 API regression, run `.\.venv\Scripts\python.exe scripts\partE_day2_verify.py`. This refreshes the Day 2 evidence in `docs/verification_log.md` and the Part E report. Reruns replace the previous Day 2 sections. Day 3 responsible AI and Part F remain outside Day 2.

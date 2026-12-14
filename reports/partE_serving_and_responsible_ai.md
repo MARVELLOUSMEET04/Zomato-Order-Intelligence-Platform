@@ -73,4 +73,56 @@ Docker verification is **PENDING** because `docker` is not installed or availabl
 
 ## Later Part E tasks
 
-Day 2/3 monitoring, release gates, logging, drift analysis, and extended responsible-AI work are **PENDING**. Part F UI work is **PENDING** and intentionally not included in Day 1.
+Day 3 responsible-AI work and Part F UI work remain **PENDING**. Day 2 evidence follows below.
+
+
+
+## Day 2: release gates, monitoring and drift (tasks 3-5)
+
+| Check | Result | Exit code |
+|---|---|---:|
+| Original release gates | PASS | 0 |
+| Constant-input release gates | PASS | 1 |
+| Drift comparison | PASS | 0 |
+| Monitoring benchmark | PASS | 0 |
+| Day 1 API regression | PASS | 0 |
+
+The default minimum minority share is configurable with `--minority-min`. A lower threshold can be appropriate when a representative dataset contains a naturally rare event.
+
+Each POST to either prediction route counts once in total predictions, including validation errors and exceptions; total errors counts HTTP 4xx/5xx and exceptions. Latency is middleware elapsed time through response creation for all these attempts, excluding JSONL write time; the process-local distribution is in milliseconds. The gauge is the fraction flagged among the latest 100 successful cancellation requests, with fewer used until 100 are available. Metrics reset per process and are not aggregated across workers.
+
+The cancellation log prediction is the thresholded flag and confidence is the model’s positive-class probability, not a validated calibration guarantee. ETA confidence is null because the saved model supplies no defensible uncertainty estimate. Error records use null prediction and confidence; no request data, identifiers, support text or secrets are logged. P99 reveals tail latency that averages can hide. See the verification log for actual percentiles and 20 synthetic-request records.
+
+Reference quantile edges are deduplicated, outer bins include out-of-range values, empty shares receive 1e-4, and a single numeric bin has PSI zero. Weather uses four categories including missing. All six numeric inputs are in these saved serving models.
+
+Benchmark latency: P50=12.092800 ms P95=14.817330 ms P99=18.654503 ms
+
+rows=2392, heavy_rain before=184, relabeled=414 (missing=5), after=598, target=598
+
+### Unshifted comparison
+
+| feature | serving status | KS | p-value | PSI | bins | classification |
+|---|---|---:|---:|---:|---:|---|
+| items | model feature | 0.008048 | 0.99962 | 0.000744 | 6 | no drift |
+| order_value_inr | model feature | 0.013273 | 0.886114 | 0.001676 | 10 | no drift |
+| distance_km | model feature | 0.014177 | 0.847073 | 0.003085 | 10 | no drift |
+| prep_time_min | model feature | 0.014361 | 0.832381 | 0.002971 | 10 | no drift |
+| rider_load | model feature | 0.004769 | 1 | 0.000899 | 5 | no drift |
+| promo_used | model feature | 0.008048 | 0.99962 | 0.000000 | 1 | no drift |
+| weather | model feature | - | - | 0.000682 | 4 | no drift |
+
+### Shifted comparison
+
+| feature | serving status | KS | p-value | PSI | bins | classification |
+|---|---|---:|---:|---:|---:|---|
+| items | model feature | 0.008048 | 0.99962 | 0.000744 | 6 | no drift |
+| order_value_inr | model feature | 0.013273 | 0.886114 | 0.001676 | 10 | no drift |
+| distance_km | model feature | 0.617845 | 3.40905e-321 | 4.894525 | 10 | significant drift |
+| prep_time_min | model feature | 0.014361 | 0.832381 | 0.002971 | 10 | no drift |
+| rider_load | model feature | 0.004769 | 1 | 0.000899 | 5 | no drift |
+| promo_used | model feature | 0.008048 | 0.99962 | 0.000000 | 1 | no drift |
+| weather | model feature | - | - | 0.232559 | 4 | significant drift |
+
+PASS expected drift classifications
+
+Investigate significant or sustained monitored drift, including data quality and changing outcomes, before deciding whether retraining is warranted. Retrain on recent representative labeled data when the investigation confirms material degradation or a persistent distribution shift, then validate against the existing release gates before deployment.

@@ -9,6 +9,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY guardrails ./guardrails
 COPY src ./src
+COPY mlops ./mlops
 COPY prompts ./prompts
 COPY data/restaurants.csv ./data/restaurants.csv
 COPY data/help_center.json ./data/help_center.json

@@ -2,6 +2,7 @@
 from contextlib import asynccontextmanager
 import hashlib
 import json
+import time
 import urllib.error
 from pathlib import Path
 from typing import Literal
@@ -9,12 +10,13 @@ from typing import Literal
 import joblib
 import pandas as pd
 from chromadb.errors import NotFoundError as ChromaNotFoundError
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.support_assistant import answer as support_answer
 from app.partd_common import REFUSAL
 from src.features import CATEGORICAL, NUMERIC, build_features
+from mlops.monitoring import record
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_DIR = ROOT / "models"
@@ -75,6 +77,24 @@ async def lifespan(application: FastAPI):
 app = FastAPI(title="Zomato Order Intelligence API", version="1.0.0", lifespan=lifespan)
 
 
+@app.middleware("http")
+async def prediction_monitor(request: Request, call_next):
+    endpoint = request.url.path
+    if endpoint not in ("/predict/eta", "/predict/cancel-risk") or request.method != "POST":
+        return await call_next(request)
+    start = time.perf_counter()
+    version = getattr(app.state, "eta_version" if endpoint.endswith("eta") else "cancel_version", None)
+    try:
+        response = await call_next(request)
+    except Exception:
+        record(endpoint, version, None, None, (time.perf_counter() - start) * 1000, error=True)
+        raise
+    record(endpoint, version, getattr(request.state, "prediction", None),
+           getattr(request.state, "confidence", None), (time.perf_counter() - start) * 1000,
+           error=response.status_code >= 400)
+    return response
+
+
 def _frame(order: OrderRequest) -> pd.DataFrame:
     return pd.DataFrame([order.model_dump()])
 
@@ -97,15 +117,18 @@ def info():
 
 
 @app.post("/predict/eta")
-def predict_eta(order: OrderRequest):
+def predict_eta(order: OrderRequest, request: Request):
     value = float(app.state.eta_pipeline.predict(_frame(order))[0])
+    request.state.prediction = value
     return {"eta_minutes": value, "model_version": app.state.eta_version}
 
 
 @app.post("/predict/cancel-risk")
-def predict_cancel_risk(order: OrderRequest):
+def predict_cancel_risk(order: OrderRequest, request: Request):
     probability = float(app.state.cancel_pipeline.predict_proba(_frame(order))[0, 1])
     threshold = float(app.state.cancel_threshold)
+    request.state.prediction = probability >= threshold
+    request.state.confidence = probability
     return {"cancel_probability": probability, "flag": probability >= threshold,
             "threshold": threshold, "model_version": app.state.cancel_version}
 
