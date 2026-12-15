@@ -148,31 +148,31 @@ Result: **PASS**, exit code `0`.
 
 ```text
 200 successful requests: 100 ETA, 100 cancellation
-P50=12.092800 ms P95=14.817330 ms P99=18.654503 ms
+P50=11.604600 ms P95=12.679030 ms P99=17.339354 ms
 metrics: {"total_predictions": 200, "total_errors": 0, "flag_rate": 0.0, "flag_samples": 100}
 20 actual JSON lines:
-{"timestamp": "2026-12-14T16:04:05.302387+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 104.01260000071488}
-{"timestamp": "2026-12-14T16:04:05.323387+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 17.826899987994693}
-{"timestamp": "2026-12-14T16:04:05.342391+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 16.325799995684065}
-{"timestamp": "2026-12-14T16:04:05.361816+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 17.238100001122802}
-{"timestamp": "2026-12-14T16:04:05.376820+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 13.028000001213513}
-{"timestamp": "2026-12-14T16:04:05.391827+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 13.36940001056064}
-{"timestamp": "2026-12-14T16:04:05.406391+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 12.135499986470677}
-{"timestamp": "2026-12-14T16:04:05.422914+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 13.776200008578598}
-{"timestamp": "2026-12-14T16:04:05.437911+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 12.90040000458248}
-{"timestamp": "2026-12-14T16:04:05.452911+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 12.972899989108555}
-{"timestamp": "2026-12-14T16:04:05.466433+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 11.992100000497885}
-{"timestamp": "2026-12-14T16:04:05.481429+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 12.76710000820458}
-{"timestamp": "2026-12-14T16:04:05.495432+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 12.713599993730895}
-{"timestamp": "2026-12-14T16:04:05.510950+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 13.061899997410364}
-{"timestamp": "2026-12-14T16:04:05.523951+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 11.941300006583333}
-{"timestamp": "2026-12-14T16:04:05.538104+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 12.039199995342642}
-{"timestamp": "2026-12-14T16:04:05.552207+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 12.367300005280413}
-{"timestamp": "2026-12-14T16:04:05.628931+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 75.24320000084117}
-{"timestamp": "2026-12-14T16:04:05.644441+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 13.054499999270774}
-{"timestamp": "2026-12-14T16:04:05.659448+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 12.310400008573197}
+{"timestamp": "2026-12-15T15:39:58.720542+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 68.45839999732561}
+{"timestamp": "2026-12-15T15:39:58.739541+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 16.823000012664124}
+{"timestamp": "2026-12-15T15:39:58.756050+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 14.493199996650219}
+{"timestamp": "2026-12-15T15:39:58.770565+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 12.324799987254664}
+{"timestamp": "2026-12-15T15:39:58.784565+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 12.044900009641424}
+{"timestamp": "2026-12-15T15:39:58.798565+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 12.345700000878423}
+{"timestamp": "2026-12-15T15:39:58.812568+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 11.673000000882894}
+{"timestamp": "2026-12-15T15:39:58.827083+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 12.564600008772686}
+{"timestamp": "2026-12-15T15:39:58.840081+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 11.375000001862645}
+{"timestamp": "2026-12-15T15:39:58.853083+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 11.587399989366531}
+{"timestamp": "2026-12-15T15:39:58.866090+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 11.177499982295558}
+{"timestamp": "2026-12-15T15:39:58.879114+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 11.810800002422184}
+{"timestamp": "2026-12-15T15:39:58.893108+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 12.638999993214384}
+{"timestamp": "2026-12-15T15:39:58.907116+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 11.741199996322393}
+{"timestamp": "2026-12-15T15:39:58.920629+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 11.25430001411587}
+{"timestamp": "2026-12-15T15:39:58.933636+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 11.532200005603954}
+{"timestamp": "2026-12-15T15:39:58.946147+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 11.072799999965355}
+{"timestamp": "2026-12-15T15:39:59.022783+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 73.92450000043027}
+{"timestamp": "2026-12-15T15:39:59.036781+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": 49.53631827610297, "confidence": null, "latency_ms": 11.799700005212799}
+{"timestamp": "2026-12-15T15:39:59.050421+00:00", "model_version": "e7be0ed2c111", "endpoint": "/predict/cancel-risk", "prediction": false, "confidence": 0.17474482953548431, "latency_ms": 12.064100010320544}
 error tracking: status=422 total_predictions=201 total_errors=1 flag_samples=100; sentinel absent: PASS
-error log: {"timestamp": "2026-12-14T16:04:08.241119+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": null, "confidence": null, "latency_ms": 1.2758000084431842}
+error log: {"timestamp": "2026-12-15T15:40:01.483075+00:00", "model_version": "a38535d4d486", "endpoint": "/predict/eta", "prediction": null, "confidence": null, "latency_ms": 1.524999999674037}
 ```
 
 ### Day 1 API regression
@@ -200,10 +200,38 @@ model metadata: 200 {'models': {'eta': 'lasso', 'cancel_risk': 'xgboost'}, 'vers
 api_checks: PASS
 
 Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 103/103 [00:00<00:00, 4473.02it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3814.42it/s]
 
 Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]
-Loading weights: 100%|██████████| 105/105 [00:00<00:00, 3125.06it/s]
+Loading weights: 100%|██████████| 105/105 [00:00<00:00, 3181.70it/s]
 ```
 
 P99 exposes slow tail requests that an average can conceal.
+
+## Part E Day 3 actual verification
+
+Commands ran from the repository root on 15 December 2026 in the existing Windows `.venv` with `$env:PYTHONPATH='.'` and `$env:PYTHONIOENCODING='utf-8'`.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\partE_day3_analysis.py
+```
+
+Exit code `0`. The command printed all five city rows, overall metrics, parity difference `0.0321`, equal-opportunity difference `0.1745`, selection ratio `0.8456`, and band volumes `742.057`, `69.816`, `188.127` per 1,000. It reported: `Generated schemas verified; model cards and Part E report written; probability coverage and unrounded volumes: PASS`. The printed tables are reproduced in the Part E report.
+
+```powershell
+.\.venv\Scripts\python.exe scripts\partE_day2_verify.py
+```
+
+Exit code `0` on both runs. The second run printed original gates exit `0`, constant-input gates exit `1` (expected), drift exit `0`, monitoring exit `0`, and API regression exit `0`. The full refreshed outputs and actual JSONL lines are in the Day 2 section above. The SHA-256 of the Day 3 report section before and after this second run was `2108e90c27eab1511a64577de704fc0e5a42f4f03e3f6bc50f331cb808094221` in both cases.
+
+A separate Python JSON inspection of the latest 20 actual `logs/predictions.jsonl` records asserted that each had exactly `timestamp`, `model_version`, `endpoint`, `prediction`, `confidence`, and `latency_ms`, and printed `Latest 20 actual log records: approved keys only PASS` (exit `0`). Sample:
+
+```json
+{"timestamp":"2026-12-15T15:39:05.462690+00:00","model_version":"e7be0ed2c111","endpoint":"/predict/cancel-risk","prediction":true,"confidence":0.8977890610694885,"latency_ms":11.211800010642037}
+```
+
+`git check-ignore logs/predictions.jsonl` printed `logs/predictions.jsonl` (exit `0`); `git ls-files logs` printed nothing (exit `0`). `git diff --check` exited `0`. These checks establish the sampled schema and ignore rule, not that metadata cannot be linked externally.
+
+`git log --format='%ad|%s' --date=short` exited `0`: main has 10 commits on seven calendar dates, 8–14 December 2026. All ten subject lines contain at least five words; the brief requires at least 12 commits on eight dates during 1–20 December. Two further meaningful commits on at least one additional date are needed. No commits were created or backdated in this work.
+
+A third `scripts\partE_day2_verify.py` run exited `0` with the same five expected check exit codes. The Day 3 verification-log section SHA-256 was `6882fec0488cc7ac3d6af0e323f381b97bc23d8e4dc377ccae883c240ca38334` both before and after that run, confirming Day 2 refresh preserves it. The subsequent `git diff --check` exited `0`.

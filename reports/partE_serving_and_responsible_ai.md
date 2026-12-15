@@ -1,4 +1,4 @@
-# Part E — Serving, MLOps, monitoring and responsible AI
+﻿# Part E — Serving, MLOps, monitoring and responsible AI
 
 ## Day 1 evidence — Tasks 1 and 2
 
@@ -71,9 +71,9 @@ Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8000/health
 
 Docker verification is **PENDING** because `docker` is not installed or available on this machine (`docker=unavailable`, exit code `127`). The Dockerfile, dependency-layer ordering, build exclusions, model/data copies, and Uvicorn command are present for a Docker-capable environment.
 
-## Later Part E tasks
+## Remaining work
 
-Day 3 responsible-AI work and Part F UI work remain **PENDING**. Day 2 evidence follows below.
+Part F UI work remains **PENDING**. Day 2 and Day 3 evidence follows below.
 
 
 
@@ -95,7 +95,7 @@ The cancellation log prediction is the thresholded flag and confidence is the mo
 
 Reference quantile edges are deduplicated, outer bins include out-of-range values, empty shares receive 1e-4, and a single numeric bin has PSI zero. Weather uses four categories including missing. All six numeric inputs are in these saved serving models.
 
-Benchmark latency: P50=12.092800 ms P95=14.817330 ms P99=18.654503 ms
+Benchmark latency: P50=11.604600 ms P95=12.679030 ms P99=17.339354 ms
 
 rows=2392, heavy_rain before=184, relabeled=414 (missing=5), after=598, target=598
 
@@ -126,3 +126,65 @@ rows=2392, heavy_rain before=184, relabeled=414 (missing=5), after=598, target=5
 PASS expected drift classifications
 
 Investigate significant or sustained monitored drift, including data quality and changing outcomes, before deciding whether retraining is warranted. Retrain on recent representative labeled data when the investigation confirms material degradation or a persistent distribution shift, then validate against the existing release gates before deployment.
+
+## Day 3: responsible AI (task 6)
+
+### Fairness at the saved API threshold
+
+Held-out test: 2392 orders; flag when probability >= 0.57, matching the API. Each cell shows numerator/denominator (rate); selection = flags/orders, TPR = true positives/actual cancellations, FPR = false positives/actual non-cancellations, precision = true positives/flags. A zero denominator is explicitly undefined and excluded from comparisons.
+
+| City | Orders | Actual cancellations | Selection | TPR | FPR | Precision |
+| --- | --- | --- | --- | --- | --- | --- |
+| Bengaluru | 518 | 33 | 95/518 (0.1834) | 17/33 (0.5152) | 78/485 (0.1608) | 17/95 (0.1789) |
+| Mumbai | 525 | 29 | 109/525 (0.2076) | 20/29 (0.6897) | 89/496 (0.1794) | 20/109 (0.1835) |
+| Delhi | 450 | 25 | 79/450 (0.1756) | 16/25 (0.6400) | 63/425 (0.1482) | 16/79 (0.2025) |
+| Hyderabad | 426 | 29 | 78/426 (0.1831) | 19/29 (0.6552) | 59/397 (0.1486) | 19/78 (0.2436) |
+| Pune | 473 | 41 | 89/473 (0.1882) | 24/41 (0.5854) | 65/432 (0.1505) | 24/89 (0.2697) |
+| Overall | 2392 | 157 | 450/2392 (0.1881) | 96/157 (0.6115) | 354/2235 (0.1584) | 96/450 (0.2133) |
+
+Demographic parity difference (max minus min selection): **0.0321**; equal-opportunity difference (max minus min applicable TPR): **0.1745**; selection ratio (min/max): **0.8456**, not flagged at 0.80. These descriptive disparities do not establish discrimination or causality. Small city samples and especially few positive cases make TPR and precision unstable; one outcome can noticeably change a rate. Synthetic data and a single held-out split limit generalisation. Review uncertainty and more representative labeled data before operational use. A possible mitigation is to collect representative data and retrain/revalidate with city-level monitoring; this costs time and may change overall accuracy and false-positive/false-negative rates without guaranteeing parity.
+
+### Privacy inventory (original generator outputs)
+
+Pseudonymisation replaces direct identifiers with tokens while a separately held mapping or other information can reconnect them to a person. Anonymisation irreversibly removes or transforms identifying information so people are no longer reasonably identifiable, including through linkage.
+
+The synthetic IDs below identify records or entities within this dataset and are treated conservatively as direct identifiers, even though they are not real people. Quasi-identifiers can contribute to linkage in combination; these labels are contextual rather than a guarantee of anonymity. Public synthetic policy content and fixed generator template text are non-identifying in this dataset; real free text could contain identifiers and would need separate screening.
+
+| Generated file | Direct identifiers | Quasi-identifiers | Non-identifying |
+|---|---|---|---|
+| restaurants.csv | restaurant_id | cuisine, rating, avg_prep_min, price_tier | none |
+| customers.csv | customer_id | city, monthly_orders, avg_order_value_inr, promo_share, late_night_share | none |
+| orders.csv | order_id, customer_id, restaurant_id | order_ts, city, items, order_value_inr, distance_km, prep_time_min, rider_load, weather, payment_mode, promo_used, delivery_time_min, cancelled, refund_issued | none |
+| anomaly_truth.csv | order_id | none | none |
+| interactions.csv | user_id, restaurant_id | rating | none |
+| tickets.csv | ticket_id | none | text, category |
+| help_center.json | none | none | doc_id, text |
+| golden_set.json | none | none | question, expected_doc_id |
+
+Order time, location, amount and outcomes together can single out a transaction; customer behaviour can similarly link records. Restaurant IDs identify establishments, not people; panel user IDs are separate from customer IDs. Prediction logs exclude identifiers entirely: pseudonyms enable linkage and are unnecessary for aggregate latency and error monitoring. Logs still carry timestamp, model version and prediction and therefore require access and retention controls: their combination can be linkable with external operational records. The Day 2 verification samples actual JSONL records and tests that request bodies and a secret marker are absent; see the verification log.
+
+### Human oversight policy
+
+The saved training out-of-fold binary cost sweep estimates INR 5,946.38 per 1,000 at 0.50 and INR 5,614.03 at 0.57, its minimum. The lower cutoff is proposed for a pilot to reach additional orders for confirmation; it is not an optimized intervention threshold. Its binary classification cost is INR 332.36 per 1,000 higher in the sweep, which does not estimate the cost or benefit of contacting anyone. The middle band adds 69.816 (about 70) messages per 1,000 held-out orders. The message budget per 1,000 orders is 69.816 × cost per message; the unit cost and intervention benefits are unknown. Volumes below use held-out probabilities, not training sweep counts.
+
+| Probability | Action | Test orders | Expected per 1,000 | Cost implication |
+| --- | --- | --- | --- | --- |
+| [0, 0.50) | No action | 1775 | 742.057 | No intervention expense; missed cancellations remain possible |
+| [0.50, 0.57) | Proactive confirmation message | 167 | 69.816 | Message cost per order unknown |
+| [0.57, 1] | Human support call | 450 | 188.127 | Call cost per order unknown |
+
+The bands are disjoint and cover [0, 1]; unrounded volumes sum to 1000.000000000000 per 1,000 (display values rounded independently). Part B's assumed false positive cost is INR 15 and false negative cost INR 120. No intervention cost or effectiveness was estimated: budget message and call volumes separately, pilot with consent and evaluate outcomes before claiming savings. The API continues to use 0.57; the lower cutoff is a proposed human workflow, not implemented automation.
+
+### Acceptance checklist (Part E)
+
+| Task | Status | Evidence |
+|---|---|---|
+| 1 API serving and validation | PASS | Day 1 and Day 2 regression evidence below/in verification log |
+| 2 Docker packaging | PENDING build | Docker unavailable; permitted local Uvicorn fallback verified |
+| 3 Release gates | PASS | Passing original and intentional failing fixture, Day 2 log |
+| 4 Monitoring | PASS | 200 requests, percentiles and 20 actual records, Day 2 log |
+| 5 Drift | PASS | Both tables and actual bin counts, Day 2 section |
+| 6 Responsible AI | PASS | Fairness, privacy, cards, decisions and oversight above |
+| 7 Version control and README | PASS | README updated; Local main: 12 qualifying commits across 8 committer calendar days, 1–20 December 2026; 0 in-window subjects have fewer than five words. Requires at least 12 commits across 8 days; message meaningfulness requires review. |
+
+Part F remains for later. **Author review:** interpret fairness differences, proposed mitigation, privacy classification and the operational cutoff in your own words; they are judgments based on this synthetic sample, not proven deployment outcomes.

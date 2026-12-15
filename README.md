@@ -1,4 +1,4 @@
-# Zomato Order Intelligence Platform
+﻿# Zomato Order Intelligence Platform
 
 This AI/ML capstone models delivery ETA and cancellation risk on synthetic food-delivery orders. Part A creates a shared held-out split. Part B trains ETA, cancellation risk, and a neural cancellation challenger.
 
@@ -162,7 +162,7 @@ $env:PYTHONPATH='.'
 .venv\Scripts\python.exe scripts\partD_evaluate.py --stage report
 ```
 
-This computes mean absolute difference and the share within one point in `reports/partD_human_agreement.json`, and updates the report. Part E Day 1 serving and packaging are implemented; later Part E tasks and Part F are not implemented here.
+This computes mean absolute difference and the share within one point in `reports/partD_human_agreement.json`, and updates the report. Part E Days 1–3 are implemented; Part F remains for later.
 
 ## Part E Day 2 - gates, monitoring and drift
 
@@ -179,4 +179,42 @@ Remove-Item Env:PARTD_EVAL_CACHE -ErrorAction SilentlyContinue
 
 The gates print individual reasons and exit nonzero on failure; use `--minority-min 0.02` to adjust the default 0.05 minority-share threshold when appropriate, and `--train` or `--test` to check alternate CSVs. Drift prints the unshifted and shifted comparison tables and exits nonzero if the requested drift expectations fail. The monitoring check sends 200 synthetic requests, prints latency percentiles and 20 privacy-safe records, then verifies error tracking. Metrics are process-local and reset on restart; runtime logs are ignored by Git.
 
-For the complete recorded verification, including a temporary constant-input failure and the Day 1 API regression, run `.\.venv\Scripts\python.exe scripts\partE_day2_verify.py`. This refreshes the Day 2 evidence in `docs/verification_log.md` and the Part E report. Reruns replace the previous Day 2 sections. Day 3 responsible AI and Part F remain outside Day 2.
+For the complete recorded verification, including a temporary constant-input failure and the Day 1 API regression, run `.\.venv\Scripts\python.exe scripts\partE_day2_verify.py`. This refreshes the Day 2 evidence in `docs/verification_log.md` and the Part E report. Reruns replace the previous Day 2 sections. Day 3 evidence is preserved on reruns; Part F remains for later.
+
+## Reproduction order and project layout
+
+Run these commands from the repository root in Windows PowerShell using Python 3.11. Setup installs the pinned stack; the Part D local model, embedding and reranker prerequisites above must be available. Full Part B training and Part D inference may take substantial time. Reproduction regenerates tracked data, models and reports, so review local changes first.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:PYTHONPATH='.'
+Remove-Item Env:PARTD_EVAL_CACHE -ErrorAction SilentlyContinue
+.\.venv\Scripts\python.exe data\generate_data.py
+.\.venv\Scripts\python.exe scripts\partA_clean_and_audit.py
+.\.venv\Scripts\python.exe scripts\partB_eta.py
+.\.venv\Scripts\python.exe scripts\partB_cancel.py
+.\.venv\Scripts\python.exe scripts\partB_neural.py
+.\.venv\Scripts\python.exe scripts\partC_customer_intelligence.py
+.\.venv\Scripts\python.exe scripts\partD_build_index.py
+.\.venv\Scripts\python.exe scripts\partD_evaluate.py
+.\.venv\Scripts\python.exe tests\partD_checks.py
+.\.venv\Scripts\python.exe scripts\partE_day2_verify.py
+.\.venv\Scripts\python.exe scripts\partE_day3_analysis.py
+```
+
+| Step | Key console output |
+|---|---|
+| Generator | Raw dataset counts and duplicate/cancellation counts. |
+| A | Clean split sizes and audit checks. |
+| B ETA | Selected model and held-out versus baseline RMSE. |
+| B cancellation | Manual checks, selected model, cost threshold and PR AUC. |
+| B neural | Parameter count, checkpoint check and held-out PR AUC. |
+| C | Selected clusters, anomaly F1 and recommendation RMSE. |
+| D index | Chunk count, embedding dimension and retrieval checks. |
+| D evaluation | Triage, retrieval, guard and judge metrics. |
+| D checks | Import, retrieval and guard checks. |
+| E Day 2 | Release gate, drift, monitoring and API check exit codes. |
+| E Day 3 | City fairness and oversight tables, schema and coverage checks. |
+
+`data/` holds generator and split data; `src/` contains shared features; `scripts/` runs analyses; `models/` stores pipelines and thresholds; `app/` contains API and assistant; `mlops/` contains gates, drift and monitoring; `tests/` holds checks; `reports/` and `docs/` contain evidence, model cards and decisions; `experiments/` records model runs. Runtime `logs/` and the rebuildable `chroma_store/` are ignored by Git. Run the API with the Uvicorn command in the Day 1 section. Docker build remains unverified because Docker is unavailable; local Uvicorn is the permitted fallback. The Day 3 analysis reuses saved models and does not retrain them.
