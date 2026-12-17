@@ -11,6 +11,7 @@ import joblib
 import pandas as pd
 from chromadb.errors import NotFoundError as ChromaNotFoundError
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from app.support_assistant import answer as support_answer
@@ -146,3 +147,6 @@ def ask_support(request: SupportRequest):
                 "guardrails": {"resource": "unavailable", "error_type": type(exc).__name__}}
     except Exception as exc:
         raise HTTPException(status_code=500, detail="Support assistant failed unexpectedly") from exc
+
+
+app.mount("/journey", StaticFiles(directory=ROOT / "frontend", html=True), name="order-journey")

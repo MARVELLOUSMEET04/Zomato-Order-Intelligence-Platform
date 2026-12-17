@@ -162,7 +162,7 @@ $env:PYTHONPATH='.'
 .venv\Scripts\python.exe scripts\partD_evaluate.py --stage report
 ```
 
-This computes mean absolute difference and the share within one point in `reports/partD_human_agreement.json`, and updates the report. Part E Days 1–3 are implemented; Part F remains for later.
+This computes mean absolute difference and the share within one point in `reports/partD_human_agreement.json`, and updates the report. Part E Days 1–3 are implemented; See the Order Journey section for Part F.
 
 ## Part E Day 2 - gates, monitoring and drift
 
@@ -179,7 +179,7 @@ Remove-Item Env:PARTD_EVAL_CACHE -ErrorAction SilentlyContinue
 
 The gates print individual reasons and exit nonzero on failure; use `--minority-min 0.02` to adjust the default 0.05 minority-share threshold when appropriate, and `--train` or `--test` to check alternate CSVs. Drift prints the unshifted and shifted comparison tables and exits nonzero if the requested drift expectations fail. The monitoring check sends 200 synthetic requests, prints latency percentiles and 20 privacy-safe records, then verifies error tracking. Metrics are process-local and reset on restart; runtime logs are ignored by Git.
 
-For the complete recorded verification, including a temporary constant-input failure and the Day 1 API regression, run `.\.venv\Scripts\python.exe scripts\partE_day2_verify.py`. This refreshes the Day 2 evidence in `docs/verification_log.md` and the Part E report. Reruns replace the previous Day 2 sections. Day 3 evidence is preserved on reruns; Part F remains for later.
+For the complete recorded verification, including a temporary constant-input failure and the Day 1 API regression, run `.\.venv\Scripts\python.exe scripts\partE_day2_verify.py`. This refreshes the Day 2 evidence in `docs/verification_log.md` and the Part E report. Reruns replace the previous Day 2 sections. Day 3 evidence is preserved on reruns; See the Order Journey section for Part F.
 
 ## Reproduction order and project layout
 
@@ -218,3 +218,55 @@ Remove-Item Env:PARTD_EVAL_CACHE -ErrorAction SilentlyContinue
 | E Day 3 | City fairness and oversight tables, schema and coverage checks. |
 
 `data/` holds generator and split data; `src/` contains shared features; `scripts/` runs analyses; `models/` stores pipelines and thresholds; `app/` contains API and assistant; `mlops/` contains gates, drift and monitoring; `tests/` holds checks; `reports/` and `docs/` contain evidence, model cards and decisions; `experiments/` records model runs. Runtime `logs/` and the rebuildable `chroma_store/` are ignored by Git. Run the API with the Uvicorn command in the Day 1 section. Docker build remains unverified because Docker is unavailable; local Uvicorn is the permitted fallback. The Day 3 analysis reuses saved models and does not retrain them.
+
+## Part F — Order Journey
+
+Start the existing FastAPI server from the repository root and open
+`http://127.0.0.1:8000/journey/` in a browser.
+
+```powershell
+$env:PYTHONPATH='.'
+Remove-Item Env:PARTD_EVAL_CACHE -ErrorAction SilentlyContinue
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+- **Journey** compares an editable order scenario with a fixed baseline using the saved ETA and cancellation models. Change the weather, distance or item count and run the comparison. Risk changes are shown in percentage points.
+- **AI support** opens a dedicated conversation page at `/journey/support/`. It uses the existing Part D assistant and shows cited policies and available guardrail results. The transcript stays in page memory. Each question is sent independently. Start Ollama and prepare the Part D model and index as described above to enable policy responses.
+- **Customer insights** shows a snapshot of the recorded Part C results. **Model checks** combines current API health and model metadata with a snapshot of the offline Part E findings. Update the snapshot in `frontend/index.html` if the underlying evaluation changes.
+
+The interface uses HTML, CSS and JavaScript served by FastAPI. There is no separate frontend build or server.
+
+### Alternate Part F frontend — Dispatch Desk
+
+The same server also serves `/journey/dispatch/`. Dispatch Desk presents
+side-by-side model predictions and scenario controls in an operations workspace.
+Its policy conversation page opens at `/journey/dispatch/support/`.
+Order Journey remains available at `/journey/`. Both options share the same
+FastAPI models and support assistant.
+
+### Verify the frontend integration
+
+From the repository root, run:
+
+```powershell
+$env:PYTHONPATH='.'
+.\.venv\Scripts\python.exe tests/frontend_checks.py
+```
+
+The check starts the real FastAPI app in-process, serves both interfaces, and
+runs the saved ETA and cancellation models on clear and heavy-rain scenarios.
+It checks the response contract for AI support with a controlled stand-in for
+Ollama, including the unavailable-resource response. To use live policy
+inference, start Ollama and build the Part D index as described above.
+
+### Rebuild the public showcase bundle
+
+Generate the four files for a Gradio Space in a new folder:
+
+```powershell
+.\.venv\Scripts\python.exe deploy/showcase/package_space.py ..\dispatch-space-output --gradio
+```
+
+Use an output folder outside the repository for publication. The showcase uses
+the saved prediction models and quotes policies from the synthetic policy library.
+The local Part D assistant continues to use Ollama.

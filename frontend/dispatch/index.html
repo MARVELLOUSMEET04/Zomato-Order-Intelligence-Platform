@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f18">
+  <title>Scenario Lab · Dispatch Desk</title>
+  <link rel="stylesheet" href="../styles.css">
+
+  <link rel="stylesheet" href="dispatch.css">
+  <script src="../api.js" defer></script>
+  <script src="../app.js" defer></script>
+  <script src="timeline.js" defer></script>
+</head>
+<body class="dispatch">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="desk-layout">
+    <aside class="rail">
+  <a class="desk-brand" href="#journey"><span class="desk-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Dispatch Desk<small>Order Intelligence</small></span></a>
+  <nav aria-label="Workspace">
+    <a href="#journey" data-view="journey"><span class="nav-icon" aria-hidden="true">◫</span>Scenario lab</a>
+    <a href="#insights" data-view="insights"><span class="nav-icon" aria-hidden="true">◉</span>Customer insights</a>
+    <a href="#checks" data-view="checks"><span class="nav-icon" aria-hidden="true">◇</span>Model checks</a>
+    <a href="support/"><span class="nav-icon" aria-hidden="true">≋</span>AI support</a>
+  </nav>
+  <div class="rail-bottom">
+    <a class="version-link" href="/journey/">Original workspace <span aria-hidden="true">↗</span></a></div>
+</aside>
+    <div class="desk-content">
+      <header class="console-bar">
+        <span>Order Intelligence <span class="console-divider">/</span> Dispatch Desk</span>
+        <div><span class="demo-label">Synthetic demo</span><span class="status" id="api-status" role="status">Connecting</span></div>
+      </header>
+      <main class="desk-main" id="main" tabindex="-1">
+  <div id="journey" class="view">
+    <header class="desk-hero">
+      <div><p class="eyebrow">Delivery operations</p><h1>Scenario lab</h1><p class="intro">Compare delivery time and cancellation risk before changing the conditions of an order.</p></div>
+      <figure class="eta-scope" aria-labelledby="scope-title">
+        <figcaption class="scope-header"><strong id="scope-title">Delivery time projection</strong><span>Minutes</span></figcaption>
+        <div class="scope-plot" id="eta-plot">
+          <div class="scope-lane"><span>Baseline</span><div class="scope-track"><i id="scope-a" aria-hidden="true"></i></div><output id="scope-a-value">—</output></div>
+          <div class="scope-lane"><span>Test scenario</span><div class="scope-track test"><i id="scope-b" aria-hidden="true"></i></div><output id="scope-b-value">—</output></div>
+        </div>
+        <div class="scope-scale" aria-hidden="true"><span>0</span><span id="scope-mid">—</span><span id="scope-max">—</span></div>
+      </figure>
+    </header>
+    <div class="desk-workspace">
+      <section class="panel results" aria-labelledby="compare-heading" aria-busy="true">
+  <div class="results-heading">
+    <h2 id="compare-heading">Dispatch comparison</h2>
+    <span class="data-tag" id="comparison-state" role="status">Running models</span>
+  </div>
+  <div class="comparison-grid">
+    <article class="scenario-card">
+      <div class="scenario-head"><span class="letter">A</span><div><h3>Baseline</h3><p id="a-context">Clear · 3.63 km · 3 items</p></div></div>
+      <div class="eta-block"><span>Estimated delivery</span><strong id="a-eta">—</strong></div>
+      <div class="risk-block"><div><span>Cancellation risk</span><strong id="a-risk">—</strong></div>
+        <div class="track" aria-hidden="true"><div id="a-bar"></div></div><p id="a-flag" class="flag"></p>
+      </div>
+    </article>
+    <article class="scenario-card changed">
+      <div class="scenario-head"><span class="letter">B</span><div><h3>Test scenario</h3><p id="b-context">Heavy rain · 3.63 km · 3 items</p></div></div>
+      <div class="eta-block"><span>Estimated delivery</span><strong id="b-eta">—</strong></div>
+      <div class="risk-block"><div><span>Cancellation risk</span><strong id="b-risk">—</strong></div>
+        <div class="track" aria-hidden="true"><div id="b-bar"></div></div><p id="b-flag" class="flag"></p>
+      </div>
+    </article>
+  </div>
+  <div class="deltas" role="status"><strong>Change from baseline</strong><span id="delta-eta">ETA —</span><span id="delta-risk">Risk —</span></div>
+  <p class="error" id="compare-error" role="alert" hidden></p>
+</section>
+        <form id="scenario" class="panel">
+          <h2>Scenario settings</h2>
+          <p class="muted scope">Basket value ₹566 · Fixed for both scenarios</p>
+          <div class="presets" aria-label="Scenario presets">
+            <button type="button" data-preset="rain">Heavy rain</button>
+            <button type="button" data-preset="distance">Longer route</button>
+            <button type="button" data-preset="basket">Larger basket</button>
+          </div>
+          <label for="weather">Weather</label>
+          <select id="weather" name="weather">
+            <option value="clear">Clear</option><option value="rain">Rain</option><option value="heavy_rain">Heavy rain</option>
+          </select>
+          <div class="field-pair">
+            <div><label for="distance">Distance <small>km</small></label><input type="number" id="distance" name="distance" min="0" step="0.01" value="3.63" required></div>
+            <div><label for="items">Items</label><input type="number" id="items" name="items" min="1" step="1" value="3" required></div>
+          </div>
+          <div class="form-actions"><button class="primary" type="submit">Run comparison <span aria-hidden="true">↗</span></button><button type="button" class="subtle" id="reset">Reset</button></div>
+        </form></div>
+    <a class="next-task" href="support/"><span><strong>Need a policy answer?</strong><small>Ask about delivery, refunds, or payments.</small></span><span aria-hidden="true">↗</span></a>
+  </div>
+      <section class="view secondary" id="insights" hidden>
+      <p class="eyebrow">Offline evaluation</p><h1>Customer insights</h1>
+      <p class="intro">Findings from the synthetic customer, order and ratings datasets.</p>
+      <article class="panel segment-panel">
+        <h2>How customers cluster</h2><p class="muted">Three segments across 1,800 customer profiles.</p>
+        <div class="segment"><div><span>Occasional value diners</span><b>842 · 46.8%</b></div><progress value="842" max="1800">46.8%</progress></div>
+        <div class="segment"><div><span>Frequent promotion seekers</span><b>620 · 34.4%</b></div><progress value="620" max="1800">34.4%</progress></div>
+        <div class="segment"><div><span>High-value late-night diners</span><b>338 · 18.8%</b></div><progress value="338" max="1800">18.8%</progress></div>
+      </article>
+      <div class="info-grid">
+        <article class="panel"><p class="eyebrow">Anomaly detection</p><h2>0.975 F1</h2><p class="muted">Isolation Forest detected 117 of the 120 labelled anomalies. It flagged 120 orders in total.</p></article>
+        <article class="panel"><p class="eyebrow">Recommendations</p><h2>1.0055 RMSE</h2><p class="muted">The item-based restaurant recommender improved on the global-mean baseline of 1.1751 RMSE.</p></article>
+      </div>
+    </section>
+
+    <section class="view secondary" id="checks" hidden>
+      <p class="eyebrow">Model evaluation</p><h1>Model checks</h1>
+      <p class="intro">Current API metadata and results from the recorded evaluation runs.</p>
+      <div class="info-grid">
+        <article class="panel"><p class="eyebrow">Live API</p><h2>Model versions</h2><dl id="model-info"><dt>Connection</dt><dd>Checking</dd></dl><a class="text-link" href="/docs">Open API documentation ↗</a></article>
+        <article class="panel"><p class="eyebrow">Offline drift test</p><h2>Distance shift</h2><dl><dt>Original PSI</dt><dd>0.0031</dd><dt>Shifted PSI (+4 km)</dt><dd>4.8945</dd></dl><p class="muted">The shifted dataset exceeded the 0.20 significant-drift boundary.</p></article>
+        <article class="panel"><p class="eyebrow">Offline fairness check</p><h2>0.8456 selection ratio</h2><p class="muted">Across five cities, the ratio cleared the 0.80 flag threshold. The true-positive-rate gap was 17.45 percentage points, based on 25–41 actual cancellations per city.</p></article>
+        <article class="panel"><p class="eyebrow">Model release gates</p><h2>66.67% lower ETA RMSE</h2><p class="muted">Compared with the training-mean baseline. The release gates passed on the original data and rejected the deliberate constant-input test.</p></article>
+      </div>
+    </section>
+
+  <noscript><p class="error">Enable JavaScript to run a comparison.</p></noscript>
+</main>
+      <footer class="desk-footer"><span>Dispatch Desk · Capstone Part F</span><span>Synthetic data · Human decisions</span></footer>
+    </div>
+  </div>
+</body>
+</html>

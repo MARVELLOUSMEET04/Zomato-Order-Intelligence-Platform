@@ -73,7 +73,7 @@ Docker verification is **PENDING** because `docker` is not installed or availabl
 
 ## Remaining work
 
-Part F UI work remains **PENDING**. Day 2 and Day 3 evidence follows below.
+The README describes how to run the Part F Order Journey interface.
 
 
 
@@ -187,4 +187,4 @@ The bands are disjoint and cover [0, 1]; unrounded volumes sum to 1000.000000000
 | 6 Responsible AI | PASS | Fairness, privacy, cards, decisions and oversight above |
 | 7 Version control and README | PASS | README updated; Local main: 12 qualifying commits across 8 committer calendar days, 1–20 December 2026; 0 in-window subjects have fewer than five words. Requires at least 12 commits across 8 days; message meaningfulness requires review. |
 
-Part F remains for later. **Author review:** interpret fairness differences, proposed mitigation, privacy classification and the operational cutoff in your own words; they are judgments based on this synthetic sample, not proven deployment outcomes.
+**Author review:** interpret fairness differences, proposed mitigation, privacy classification and the operational cutoff in your own words; they are judgments based on this synthetic sample, not proven deployment outcomes.

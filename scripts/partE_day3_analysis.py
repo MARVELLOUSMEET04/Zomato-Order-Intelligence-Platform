@@ -136,7 +136,7 @@ The bands are disjoint and cover [0, 1]; unrounded volumes sum to {volumes.sum()
 | 6 Responsible AI | PASS | Fairness, privacy, cards, decisions and oversight above |
 | 7 Version control and README | {history_status} | README updated; {history_detail} |
 
-Part F remains for later. **Author review:** interpret fairness differences, proposed mitigation, privacy classification and the operational cutoff in your own words; they are judgments based on this synthetic sample, not proven deployment outcomes.
+**Author review:** interpret fairness differences, proposed mitigation, privacy classification and the operational cutoff in your own words; they are judgments based on this synthetic sample, not proven deployment outcomes.
 '''
 eta_card=f'''# ETA model card
 

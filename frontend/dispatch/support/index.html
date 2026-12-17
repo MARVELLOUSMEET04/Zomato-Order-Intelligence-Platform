@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f18">
+  <title>Policy Desk · Dispatch Desk</title>
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="stylesheet" href="../../support/support.css">
+  <link rel="stylesheet" href="../dispatch.css">
+  <script src="../../api.js" defer></script>
+  <script src="../../support/support.js" defer></script>
+</head>
+<body class="dispatch dispatch-support">
+  <a class="skip" href="#support-main">Skip to content</a>
+  <div class="desk-layout">
+    <aside class="rail">
+  <a class="desk-brand" href="../#journey"><span class="desk-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>Dispatch Desk<small>Order Intelligence</small></span></a>
+  <nav aria-label="Workspace">
+    <a href="../#journey" data-view="journey"><span class="nav-icon" aria-hidden="true">◫</span>Scenario lab</a>
+    <a href="../#insights" data-view="insights"><span class="nav-icon" aria-hidden="true">◉</span>Customer insights</a>
+    <a href="../#checks" data-view="checks"><span class="nav-icon" aria-hidden="true">◇</span>Model checks</a>
+    <a href="./" aria-current="page"><span class="nav-icon" aria-hidden="true">≋</span>AI support</a>
+  </nav>
+  <div class="rail-bottom">
+    <a class="version-link" href="/journey/">Original workspace <span aria-hidden="true">↗</span></a></div>
+</aside>
+    <div class="desk-content">
+      <header class="console-bar">
+        <span>Order Intelligence <span class="console-divider">/</span> Dispatch Desk</span>
+        <div><span class="demo-label">Synthetic demo</span><span class="status" id="api-status" role="status">Connecting</span></div>
+      </header>
+        <main class="desk-main support-main" id="support-main" tabindex="-1">
+    <div class="support-heading">
+      <div>
+        <p class="eyebrow">Order support</p>
+        <h1>Policy desk</h1>
+        <p class="intro">Ask a policy question and review the source behind the answer.</p>
+      </div>
+      <a class="text-link back-link" href="../#journey">← Back to order comparison</a>
+    </div>
+
+    <div class="support-grid">
+      <section class="panel conversation" aria-labelledby="conversation-title">
+        <div class="conversation-header">
+          <h2 id="conversation-title">Conversation</h2>
+          <button class="subtle" id="new-chat" type="button" disabled>New chat</button>
+        </div>
+
+        <div class="conversation-scroll" id="conversation-scroll" tabindex="0" aria-label="Conversation transcript">
+          <div class="welcome" id="welcome">
+            <div class="signal" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+            <h3>What happened with your order?</h3>
+            <p>Ask a complete question or choose a topic to get started.</p>
+            <div class="topic-list" aria-label="Suggested questions">
+              <button type="button" data-question="How soon must I report a food quality complaint after delivery?">Food quality <span aria-hidden="true">↗</span></button>
+              <button type="button" data-question="What happens if I cannot reach the delivery partner?">Delivery partner <span aria-hidden="true">↗</span></button>
+              <button type="button" data-question="What does ZPOL-GC-04 say?">Gift cards <span aria-hidden="true">↗</span></button>
+            </div>
+          </div>
+          <div id="chat-log" class="chat-log" role="log" aria-label="Messages" aria-relevant="additions text" hidden></div>
+        </div>
+
+        <form id="support-form" class="composer">
+          <label for="question">Ask about an order policy</label>
+          <div class="compose-box">
+            <textarea id="question" name="question" rows="2" maxlength="500" required placeholder="For example, when should I report a food quality issue?"></textarea>
+            <div class="compose-actions">
+              <span id="question-count" aria-hidden="true">0 / 500</span>
+              <div>
+                <button class="subtle" id="stop-answer" type="button" hidden>Stop waiting</button>
+                <button class="primary" type="submit" disabled>Send <span aria-hidden="true">↑</span></button>
+              </div>
+            </div>
+          </div>
+          <p class="compose-note">Enter to send · Shift+Enter for a new line. Each question is answered independently.</p>
+        </form>
+      </section>
+
+      <aside class="support-side" aria-label="Policy evidence and help">
+        <section class="panel evidence" aria-labelledby="evidence-title">
+          <p class="eyebrow">Latest reply</p>
+          <h2 id="evidence-title">Policy evidence</h2>
+          <p id="evidence-status" class="muted">Policy references will appear after a reply.</p>
+          <ul id="evidence-sources" class="source-list" aria-label="Cited policies" hidden></ul>
+          <dl id="evidence-checks" class="checks-list" hidden></dl>
+        </section>
+        <section class="panel example-panel">
+          <h2>Try another topic</h2>
+          <ul class="example-list">
+            <li><button type="button" data-question="Can I pay cash on delivery for a 5,000 rupee order?">Cash on delivery <span aria-hidden="true">↗</span></button></li>
+            <li><button type="button" data-question="When will my money be reversed if payment went through but my order was not placed?">Payment reversal <span aria-hidden="true">↗</span></button></li>
+            <li><button type="button" data-question="When can I cancel an order?">Cancellation policy <span aria-hidden="true">↗</span></button></li>
+          </ul>
+        </section>
+        <p class="side-note">The assistant uses your local Part D policy library. The conversation stays on this page until you reload or start a new chat.</p>
+      </aside>
+    </div>
+    <noscript><p class="error">Enable JavaScript to ask policy questions.</p></noscript>
+  </main>
+
+      <footer class="desk-footer"><span>Dispatch Desk · Capstone Part F</span><span>Synthetic data · Human decisions</span></footer>
+    </div>
+  </div>
+</body>
+</html>
