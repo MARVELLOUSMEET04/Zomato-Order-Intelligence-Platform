@@ -1,4 +1,4 @@
-"""Run Dispatch Desk and its Gradio guide on the hosted Space."""
+"""Run Zomato Order Intelligence and its Gradio guide on the hosted Space."""
 
 import os
 from pathlib import Path
@@ -94,9 +94,9 @@ def run():
         record = records[index.item()]
         return sanitize_output(record["text"]) + " [" + record["doc_id"] + "]"
 
-    with gr.Blocks(title="Dispatch Desk guide", analytics_enabled=False) as guide:
+    with gr.Blocks(title="Zomato Order Intelligence guide", analytics_enabled=False) as guide:
         gr.Markdown(
-            "# Dispatch Desk\n"
+            "# Zomato Order Intelligence\n"
             "[Open the operations workspace](/journey/dispatch/) to compare models on synthetic orders.\n\n"
             "[Open Policy Desk](/journey/dispatch/support/) to retrieve citations from the demo policy library."
         )

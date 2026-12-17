@@ -236,9 +236,9 @@ Remove-Item Env:PARTD_EVAL_CACHE -ErrorAction SilentlyContinue
 
 The interface uses HTML, CSS and JavaScript served by FastAPI. There is no separate frontend build or server.
 
-### Alternate Part F frontend — Dispatch Desk
+### Alternate Part F frontend — Zomato Order Intelligence
 
-The same server also serves `/journey/dispatch/`. Dispatch Desk presents
+The same server also serves `/journey/dispatch/`. Zomato Order Intelligence presents
 side-by-side model predictions and scenario controls in an operations workspace.
 Its policy conversation page opens at `/journey/dispatch/support/`.
 Order Journey remains available at `/journey/`. Both options share the same

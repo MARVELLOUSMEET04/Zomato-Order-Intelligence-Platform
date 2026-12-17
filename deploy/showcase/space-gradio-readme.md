@@ -1,5 +1,5 @@
 ---
-title: Dispatch Desk
+title: Zomato Order Intelligence
 emoji: 🚲
 colorFrom: blue
 colorTo: indigo
@@ -9,4 +9,4 @@ python_version: '3.12'
 app_file: serve_space.py
 ---
 
-Dispatch Desk compares delivery-time and cancellation-risk predictions on synthetic orders. Policy Desk retrieves and quotes the project's synthetic policy library.
+Zomato Order Intelligence compares delivery-time and cancellation-risk predictions on synthetic orders. Policy Desk retrieves and quotes the project's synthetic policy library.
