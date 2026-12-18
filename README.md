@@ -2,6 +2,12 @@
 
 This AI/ML capstone models delivery ETA and cancellation risk on synthetic food-delivery orders. Part A creates a shared held-out split. Part B trains ETA, cancellation risk, and a neural cancellation challenger.
 
+## Live Demo
+
+**[Open the interactive demo on Hugging Face Spaces](https://marvellousmeet-dispatch-desk.hf.space/journey/dispatch/)**
+
+Try the Scenario Lab to compare delivery ETA and cancellation risk for two order scenarios. You can also explore customer insights, model checks, and the [AI support assistant](https://marvellousmeet-dispatch-desk.hf.space/journey/dispatch/support/). The demo uses synthetic data and runs in your browser without local setup.
+
 ## Reproduce Parts A and B
 
 Use Python 3.11 and the pinned CPU stack in `requirements.txt`. Run from the repository root in PowerShell.
